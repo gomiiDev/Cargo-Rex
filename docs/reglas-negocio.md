@@ -69,7 +69,7 @@ horas de docencia + investigación + vinculación + gestión = 40
 | Docencia | Sistema externo, según las materias asignadas al docente. Puede tener varias |
 | Investigación | Sistema externo, en horas por semana |
 | Vinculación | Sistema externo, en horas semanales aprobadas |
-| Gestión | El cargo del docente. Falta definir de dónde se obtiene (P-04) |
+| Gestión | El cargo del docente. Por ahora se simula (S-01) |
 
 **Por ahora, las entradas de los sistemas externos se simulan** y llegan ya calculadas, en horas por semana (D-03). Cargo-Rex no calcula horas a partir de las materias. La docencia simulada debe separar las horas de clase de las otras horas de docencia; sin esa separación no se pueden comprobar RN-06 y RN-07.
 
@@ -86,7 +86,7 @@ Por eso el umbral se aplica a las horas de clase. Confirmado por el responsable 
 
 **RN-07. El mínimo baja a 3 horas de clase** si el docente realiza investigación, vinculación o gestión. Basta una de las tres. El máximo sigue siendo 20. [R] [N, literal C.1.c]
 
-[N] añade una condición: la reducción se permite «únicamente» cuando el total de horas asignadas está debidamente justificado. Falta definir cómo se comprueba (P-03).
+[N] añade una condición: la reducción se permite «únicamente» cuando el total de horas asignadas está debidamente justificado. Cargo-Rex la aplica de forma automática, sin comprobar esa justificación (D-04).
 
 | ¿Tiene investigación, vinculación o gestión? | Mínimo de clase | Máximo de clase |
 |---|---|---|
@@ -154,7 +154,7 @@ Evitan rehacer trabajo cuando lleguen las reglas futuras.
 2. **No escribir umbrales como constantes.** Se guardan como datos por régimen y con fecha de vigencia. Una carga de un periodo pasado se valida con los umbrales de ese periodo.
 3. **Modelar relación laboral y dedicación como dos datos**, no como una lista de combinaciones.
 4. **Aislar los sistemas externos.** Las reglas reciben horas y no saben de qué sistema vienen. Deben poder probarse sin conexión. Cambiar una entrada simulada por la integración real no debe tocar las reglas.
-5. **No usar `double` ni `float` para las horas.** El factor produce decimales (8 × 0,6 = 4,8) y la suma debe dar exactamente 40.
+5. **Representar las horas como enteros** (D-05). Cuando llegue el factor (RF-01) habrá que decidir cómo se redondea, porque produce decimales (8 × 0,6 = 4,8). Nunca usar `double` ni `float`.
 6. **Validar siempre en el backend.** El frontend puede repetir una validación para ayudar al usuario, pero no sustituye a la del backend.
 
 ## 7. Decisiones y preguntas pendientes
@@ -166,20 +166,31 @@ Evitan rehacer trabajo cuando lleguen las reglas futuras.
 | **D-01** | [N] es la norma que debe cumplir el sistema | P-01 | 2026-12-09 |
 | **D-02** | Los límites de 8 a 20 y el mínimo de 3 se aplican a las horas de clase | P-02 | 2026-12-09 |
 | **D-03** | Las entradas de otros sistemas se simulan por ahora, con las horas ya calculadas | P-05 | 2026-12-09 |
+| **D-04** | La reducción a 3 horas de clase es automática: nadie tiene que aprobarla | P-03 | 2026-12-09 |
+| **D-05** | Solo se admiten horas completas, sin fracciones | P-06 | 2026-12-09 |
+
+### Supuestos provisionales
+
+El responsable del proyecto no ha decidido estos puntos. El sistema se construye con el supuesto indicado, que puede cambiar.
+
+| N.º | Supuesto | Pregunta |
+|---|---|---|
+| **S-01** | Las horas de gestión también llegan de una entrada simulada, ya calculadas | P-04 |
+| **S-02** | Si el total no es 40, la carga se guarda como no válida y se informa la diferencia. El sistema no ajusta horas | P-07 |
+| **S-03** | Solo se controla el total semanal; no se reparten las horas por día | P-08 |
+| **S-04** | Si falta el dato de una actividad, la carga no se genera y se indica cuál falta. No se supone que sea 0 | P-09 |
 
 ### Preguntas pendientes
 
 | N.º | Pregunta | Afecta a | Supuesto actual |
 |---|---|---|---|
-| **P-03** | ¿La reducción a 3 horas es automática o alguien la justifica y aprueba? | RN-07 | Sin decidir |
-| **P-04** | ¿De dónde salen el cargo y sus horas: de otro sistema o se ingresan en Cargo-Rex? | RN-05 | Sin decidir |
-| **P-06** | ¿Se admiten fracciones de hora? ¿Cómo se redondean? | RN-03, RF-01 | Sin decidir |
-| **P-07** | Si el total no llega a 40 o lo supera, ¿quién lo ajusta y qué horas puede cambiar? | RN-03 | Sin decidir |
-| **P-08** | ¿El sistema reparte las horas por día (8 diarias) o solo controla el total semanal? | RN-01 | Solo el total semanal |
-| **P-09** | ¿Qué ocurre si un sistema externo no responde o no tiene datos del docente? No tener datos no es lo mismo que tener 0 horas | RN-05 | Sin decidir |
+| **P-04** | ¿De dónde salen el cargo y sus horas: de otro sistema o se ingresan en Cargo-Rex? | RN-05 | S-01 |
+| **P-07** | Si el total no llega a 40 o lo supera, ¿quién lo ajusta y qué horas puede cambiar? | RN-03 | S-02 |
+| **P-08** | ¿El sistema reparte las horas por día (8 diarias) o solo controla el total semanal? | RN-01 | S-03 |
+| **P-09** | ¿Qué ocurre si un sistema externo no responde o no tiene datos del docente? No tener datos no es lo mismo que tener 0 horas | RN-05 | S-04 |
 
 ## 8. Historial
 
 | Fecha | Cambio |
 |---|---|
-| 2026-12-09 | Primera versión, con las decisiones D-01 a D-03 |
+| 2026-12-09 | Primera versión, con las decisiones D-01 a D-05 y los supuestos S-01 a S-04 |
