@@ -1,0 +1,22 @@
+# Base de datos para desarrollo local. Los valores se pueden cambiar en un archivo .env.
+name: cargo-rex
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cargorex}
+      POSTGRES_USER: ${DB_USER:-cargorex}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cargorex}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
