@@ -1,50 +1,75 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Cargo-Rex Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Las reglas de negocio tienen una sola fuente
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+`docs/reglas-negocio.md` es la referencia de las reglas.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Toda especificación y toda prueba de una regla DEBE citar su identificador (`RN-`, `D-`, `S-`).
+- Si una regla cambia, DEBE actualizarse primero ese documento y después el código.
+- Una pregunta pendiente NO DEBE resolverse en el código. Si hay que avanzar, se registra antes un
+  supuesto provisional (`S-`).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Motivo**: las reglas proceden de una norma que cambia cada año. Si se reparten por el código, se
+contradicen.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Reglas aisladas
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- Las reglas de la carga horaria DEBEN poder probarse sin Spring, sin base de datos y sin red.
+- Las reglas reciben horas y umbrales. NO DEBEN conocer de qué sistema proceden.
+- Sustituir una entrada simulada por una integración real NO DEBE modificar las reglas.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Motivo**: los sistemas externos todavía no existen y las reglas no deben esperar por ellos.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### III. Los umbrales son datos
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Ningún umbral DEBE escribirse como constante en el código de producto.
+- Todo umbral DEBE tener régimen, vigencia y la norma de la que procede.
+- Una carga guardada DEBE conservar los umbrales con los que se validó.
+
+**Motivo**: los valores dependen del régimen y del año (RN-08).
+
+### IV. El modelo no confunde conceptos
+
+- Las horas de clase y las otras horas de docencia DEBEN guardarse por separado.
+- La relación laboral y la dedicación DEBEN ser dos datos independientes.
+- Las horas DEBEN representarse como enteros (D-05). `double` y `float` están prohibidos para horas.
+- «No hay datos» y «0 horas» DEBEN distinguirse.
+
+**Motivo**: son los errores que más costaría corregir después.
+
+### V. Pruebas antes de integrar
+
+- Cada regla `RN-` DEBE tener pruebas. Los casos `C-01` a `C-10` DEBEN existir y pasar.
+- El acceso a datos y la API DEBEN probarse contra PostgreSQL, no contra un sustituto en memoria.
+- `./mvnw verify` DEBE pasar antes de integrar una rama en `main`.
+
+**Motivo**: los casos de referencia son la defensa principal frente a los retrocesos.
+
+## Restricciones técnicas
+
+- Java 25, Spring Boot 4.2, Maven, PostgreSQL 18 y Flyway.
+- El esquema solo cambia con migraciones nuevas. Una migración integrada en `main` NO DEBE editarse.
+- La validación DEBE hacerse en el backend, aunque el frontend la repita.
+- Los errores de la API DEBEN seguir un formato común (RFC 9457).
+- El vocabulario del dominio en el código es el de `docs/reglas-negocio.md`, en español.
+- Solo se construye el alcance actual. Las reglas `RF-` NO DEBEN implementarse sin una petición expresa.
+
+## Flujo de trabajo
+
+- Toda funcionalidad DEBE tener especificación, plan y tareas antes que código.
+- Cada funcionalidad se desarrolla en su rama `NNN-nombre` y se integra en `main` al cumplir los
+  criterios de aceptación de su issue.
+- Los commits usan el número de la funcionalidad como ámbito: `feat(001): ...`.
+- Un commit que elimina o reescribe código DEBE terminar con `Causa: requisito|defecto|refactor`.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constitución prevalece sobre cualquier otra práctica del proyecto.
+- Una enmienda requiere la aprobación del responsable del proyecto y se registra en un commit propio.
+- La versión sigue el versionado semántico: MAYOR si se elimina o redefine un principio, MENOR si se
+  añade uno, PARCHE si solo se aclara.
+- Cada `plan.md` DEBE comprobar el cumplimiento de estos principios y justificar toda excepción.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
