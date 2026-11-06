@@ -10,10 +10,10 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 1: Foundational
 
-- [ ] T001 [P] Probar las restricciones de los umbrales en parametros/UmbralesTest.java
-- [ ] T002 [P] Probar la suma y el rechazo de negativos en cargahoraria/HorasPorActividadTest.java
-- [ ] T003 [P] Crear el valor Umbrales en parametros/Umbrales.java con las restricciones de `data-model.md` para `Umbrales.horasSemanales`, `Umbrales.claseMinimo`, `Umbrales.claseMinimoReducido` y `Umbrales.claseMaximo`
-- [ ] T004 [P] Crear el valor HorasPorActividad en cargahoraria/HorasPorActividad.java con las restricciones de `data-model.md` para `HorasPorActividad.clase`, `HorasPorActividad.otrasDocencia`, `HorasPorActividad.investigacion`, `HorasPorActividad.vinculacion` y `HorasPorActividad.gestion`
+- [X] T001 [P] Probar las restricciones de los umbrales en parametros/UmbralesTest.java
+- [X] T002 [P] Probar la suma y el rechazo de negativos en cargahoraria/HorasPorActividadTest.java
+- [X] T003 [P] Crear el valor Umbrales en parametros/Umbrales.java con las restricciones de `data-model.md` para `Umbrales.horasSemanales`, `Umbrales.claseMinimo`, `Umbrales.claseMinimoReducido` y `Umbrales.claseMaximo`
+- [X] T004 [P] Crear el valor HorasPorActividad en cargahoraria/HorasPorActividad.java con las restricciones de `data-model.md` para `HorasPorActividad.clase`, `HorasPorActividad.otrasDocencia`, `HorasPorActividad.investigacion`, `HorasPorActividad.vinculacion` y `HorasPorActividad.gestion`
 
 **Checkpoint**: existen las entradas del validador.
 
