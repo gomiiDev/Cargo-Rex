@@ -21,9 +21,9 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: validar cargas de 39, 40 y 41 horas.
 
-- [ ] T005 [US1] Probar RN-03 con horas de menos, exactas y de más en cargahoraria/ValidadorCargaHorariaTest.java
-- [ ] T006 [US1] Crear Regla, Incumplimiento y ResultadoValidacion en cargahoraria/Regla.java, cargahoraria/Incumplimiento.java y cargahoraria/ResultadoValidacion.java
-- [ ] T007 [US1] Comprobar el total en cargahoraria/ValidadorCargaHoraria.java
+- [X] T005 [US1] Probar RN-03 con horas de menos, exactas y de más en cargahoraria/ValidadorCargaHorariaTest.java
+- [X] T006 [US1] Crear Regla, Incumplimiento y ResultadoValidacion en cargahoraria/Regla.java, cargahoraria/Incumplimiento.java y cargahoraria/ResultadoValidacion.java
+- [X] T007 [US1] Comprobar el total en cargahoraria/ValidadorCargaHoraria.java
 
 **Checkpoint**: se detectan las cargas que no suman la jornada.
 
@@ -31,8 +31,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: validar cargas de 40 horas que solo difieren en las de clase.
 
-- [ ] T008 [US2] Probar RN-06, RN-07 y los valores límite en cargahoraria/ValidadorCargaHorariaTest.java
-- [ ] T009 [US2] Comprobar el mínimo, el mínimo reducido y el máximo en cargahoraria/ValidadorCargaHoraria.java
+- [X] T008 [US2] Probar RN-06, RN-07 y los valores límite en cargahoraria/ValidadorCargaHorariaTest.java
+- [X] T009 [US2] Comprobar el mínimo, el mínimo reducido y el máximo en cargahoraria/ValidadorCargaHoraria.java
 
 ## Phase 4: Polish
 
