@@ -1,12 +1,12 @@
 tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
-T001,no,si,,Phase 1: Foundational,Probar las restricciones de los umbrales en parametros/UmbralesTest.java,prueba,baja,1,agente,plan,no
-T002,no,si,,Phase 1: Foundational,Probar la suma y el rechazo de negativos en cargahoraria/HorasPorActividadTest.java,prueba,baja,1,agente,plan,no
-T003,no,si,,Phase 1: Foundational,"Crear el valor Umbrales en parametros/Umbrales.java con las restricciones de `data-model.md` para `Umbrales.horasSemanales`, `Umbrales.claseMinimo`, `Umbrales.claseMinimoReducido` y `Umbrales.claseMaximo`",datos,baja,2,agente,plan,no
-T004,no,si,,Phase 1: Foundational,"Crear el valor HorasPorActividad en cargahoraria/HorasPorActividad.java con las restricciones de `data-model.md` para `HorasPorActividad.clase`, `HorasPorActividad.otrasDocencia`, `HorasPorActividad.investigacion`, `HorasPorActividad.vinculacion` y `HorasPorActividad.gestion`",datos,baja,2,agente,plan,no
-T005,no,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,"Probar RN-03 con horas de menos, exactas y de más en cargahoraria/ValidadorCargaHorariaTest.java",prueba,baja,1,agente,plan,no
-T006,no,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,"Crear Regla, Incumplimiento y ResultadoValidacion en cargahoraria/Regla.java, cargahoraria/Incumplimiento.java y cargahoraria/ResultadoValidacion.java",logica,media,5,agente,plan,no
-T007,no,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,Comprobar el total en cargahoraria/ValidadorCargaHoraria.java,logica,baja,3,agente,plan,no
-T008,no,no,US2,Phase 3: User Story 2 - Comprobar los límites de horas de clase (P1),"Probar RN-06, RN-07 y los valores límite en cargahoraria/ValidadorCargaHorariaTest.java",prueba,media,2,agente,plan,no
-T009,no,no,US2,Phase 3: User Story 2 - Comprobar los límites de horas de clase (P1),"Comprobar el mínimo, el mínimo reducido y el máximo en cargahoraria/ValidadorCargaHoraria.java",logica,media,5,agente,plan,no
-T010,no,no,,Phase 4: Polish,Probar los casos C-01 a C-10 en cargahoraria/CasosDeReferenciaTest.java,prueba,media,2,agente,plan,no
-T011,no,no,,Phase 4: Polish,Ejecutar los pasos de specs/001-validar-carga-semanal/quickstart.md,prueba,baja,1,agente,plan,no
+T001,si,si,,Phase 1: Foundational,Probar las restricciones de los umbrales en parametros/UmbralesTest.java,prueba,baja,1,agente,plan,no
+T002,si,si,,Phase 1: Foundational,Probar la suma y el rechazo de negativos en cargahoraria/HorasPorActividadTest.java,prueba,baja,1,agente,plan,no
+T003,si,si,,Phase 1: Foundational,"Crear el valor Umbrales en parametros/Umbrales.java con las restricciones de `data-model.md` para `Umbrales.horasSemanales`, `Umbrales.claseMinimo`, `Umbrales.claseMinimoReducido` y `Umbrales.claseMaximo`",datos,baja,2,agente,plan,no
+T004,si,si,,Phase 1: Foundational,"Crear el valor HorasPorActividad en cargahoraria/HorasPorActividad.java con las restricciones de `data-model.md` para `HorasPorActividad.clase`, `HorasPorActividad.otrasDocencia`, `HorasPorActividad.investigacion`, `HorasPorActividad.vinculacion` y `HorasPorActividad.gestion`",datos,baja,2,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,"Probar RN-03 con horas de menos, exactas y de más en cargahoraria/ValidadorCargaHorariaTest.java",prueba,baja,1,agente,plan,no
+T006,si,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,"Crear Regla, Incumplimiento y ResultadoValidacion en cargahoraria/Regla.java, cargahoraria/Incumplimiento.java y cargahoraria/ResultadoValidacion.java",logica,media,5,agente,plan,no
+T007,si,no,US1,Phase 2: User Story 1 - Comprobar que la carga suma 40 horas (P1) 🎯 MVP,Comprobar el total en cargahoraria/ValidadorCargaHoraria.java,logica,baja,3,agente,plan,no
+T008,si,no,US2,Phase 3: User Story 2 - Comprobar los límites de horas de clase (P1),"Probar RN-06, RN-07 y los valores límite en cargahoraria/ValidadorCargaHorariaTest.java",prueba,media,2,agente,plan,no
+T009,si,no,US2,Phase 3: User Story 2 - Comprobar los límites de horas de clase (P1),"Comprobar el mínimo, el mínimo reducido y el máximo en cargahoraria/ValidadorCargaHoraria.java",logica,media,5,agente,plan,no
+T010,si,no,,Phase 4: Polish,Probar los casos C-01 a C-10 en cargahoraria/CasosDeReferenciaTest.java,prueba,media,2,agente,plan,no
+T011,si,no,,Phase 4: Polish,Ejecutar los pasos de specs/001-validar-carga-semanal/quickstart.md,prueba,baja,1,agente,plan,no

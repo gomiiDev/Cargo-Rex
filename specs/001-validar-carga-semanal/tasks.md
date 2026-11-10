@@ -36,8 +36,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 4: Polish
 
-- [ ] T010 Probar los casos C-01 a C-10 en cargahoraria/CasosDeReferenciaTest.java
-- [ ] T011 Ejecutar los pasos de specs/001-validar-carga-semanal/quickstart.md
+- [X] T010 Probar los casos C-01 a C-10 en cargahoraria/CasosDeReferenciaTest.java
+- [X] T011 Ejecutar los pasos de specs/001-validar-carga-semanal/quickstart.md
 
 ## Dependencies & Execution Order
 
