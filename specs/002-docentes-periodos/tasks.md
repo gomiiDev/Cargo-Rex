@@ -10,8 +10,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 1: Foundational
 
-- [ ] T001 Crear las excepciones de negocio en compartido/RecursoNoEncontradoException.java y compartido/ConflictoException.java
-- [ ] T002 Crear el formato común de errores en compartido/ManejadorErrores.java y compartido/ErrorDeCampo.java
+- [X] T001 Crear las excepciones de negocio en compartido/RecursoNoEncontradoException.java y compartido/ConflictoException.java
+- [X] T002 Crear el formato común de errores en compartido/ManejadorErrores.java y compartido/ErrorDeCampo.java
 - [ ] T003 [P] Preparar las pruebas de API contra PostgreSQL en PruebaDeApi.java
 
 **Checkpoint**: todo error de la API tendrá el mismo formato.
