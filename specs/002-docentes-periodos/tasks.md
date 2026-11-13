@@ -21,8 +21,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 **Independent Test**: registrar, consultar y actualizar un docente.
 
 - [ ] T004 [US1] Probar las operaciones de docentes y sus errores en docente/DocenteApiTest.java
-- [ ] T005 [US1] Crear la tabla en backend/src/main/resources/db/migration/V1__docentes.sql
-- [ ] T006 [US1] Crear la entidad y el régimen en docente/Docente.java y docente/Regimen.java según `data-model.md`: `Docente.identificacion`, `Docente.nombres`, `Docente.apellidos`, `Docente.relacionLaboral` y `Docente.dedicacion`
+- [X] T005 [US1] Crear la tabla en backend/src/main/resources/db/migration/V1__docentes.sql
+- [X] T006 [US1] Crear la entidad y el régimen en docente/Docente.java y docente/Regimen.java según `data-model.md`: `Docente.identificacion`, `Docente.nombres`, `Docente.apellidos`, `Docente.relacionLaboral` y `Docente.dedicacion`
 - [ ] T007 [US1] Crear el servicio en docente/DocenteServicio.java
 - [ ] T008 [US1] Crear la API en docente/DocenteControlador.java según contracts/api.md
 
