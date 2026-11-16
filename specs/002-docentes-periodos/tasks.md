@@ -12,7 +12,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 - [X] T001 Crear las excepciones de negocio en compartido/RecursoNoEncontradoException.java y compartido/ConflictoException.java
 - [X] T002 Crear el formato común de errores en compartido/ManejadorErrores.java y compartido/ErrorDeCampo.java
-- [ ] T003 [P] Preparar las pruebas de API contra PostgreSQL en PruebaDeApi.java
+- [X] T003 [P] Preparar las pruebas de API contra PostgreSQL en PruebaDeApi.java
 
 **Checkpoint**: todo error de la API tendrá el mismo formato.
 
@@ -20,11 +20,11 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: registrar, consultar y actualizar un docente.
 
-- [ ] T004 [US1] Probar las operaciones de docentes y sus errores en docente/DocenteApiTest.java
+- [X] T004 [US1] Probar las operaciones de docentes y sus errores en docente/DocenteApiTest.java
 - [X] T005 [US1] Crear la tabla en backend/src/main/resources/db/migration/V1__docentes.sql
 - [X] T006 [US1] Crear la entidad y el régimen en docente/Docente.java y docente/Regimen.java según `data-model.md`: `Docente.identificacion`, `Docente.nombres`, `Docente.apellidos`, `Docente.relacionLaboral` y `Docente.dedicacion`
-- [ ] T007 [US1] Crear el servicio en docente/DocenteServicio.java
-- [ ] T008 [US1] Crear la API en docente/DocenteControlador.java según contracts/api.md
+- [X] T007 [US1] Crear el servicio en docente/DocenteServicio.java
+- [X] T008 [US1] Crear la API en docente/DocenteControlador.java según contracts/api.md
 
 **Checkpoint**: se pueden mantener docentes.
 
