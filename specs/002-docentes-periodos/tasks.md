@@ -32,15 +32,15 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: registrar y consultar un periodo.
 
-- [ ] T009 [US2] Probar las operaciones de periodos y sus errores en periodo/PeriodoApiTest.java
-- [ ] T010 [US2] Crear la tabla en backend/src/main/resources/db/migration/V2__periodos_academicos.sql
-- [ ] T011 [US2] Crear la entidad en periodo/PeriodoAcademico.java según `data-model.md`: `PeriodoAcademico.codigo`, `PeriodoAcademico.nombre`, `PeriodoAcademico.fechaInicio` y `PeriodoAcademico.fechaFin`
-- [ ] T012 [US2] Crear el servicio en periodo/PeriodoServicio.java
-- [ ] T013 [US2] Crear la API en periodo/PeriodoControlador.java según contracts/api.md
+- [X] T009 [US2] Probar las operaciones de periodos y sus errores en periodo/PeriodoApiTest.java
+- [X] T010 [US2] Crear la tabla en backend/src/main/resources/db/migration/V2__periodos_academicos.sql
+- [X] T011 [US2] Crear la entidad en periodo/PeriodoAcademico.java según `data-model.md`: `PeriodoAcademico.codigo`, `PeriodoAcademico.nombre`, `PeriodoAcademico.fechaInicio` y `PeriodoAcademico.fechaFin`
+- [X] T012 [US2] Crear el servicio en periodo/PeriodoServicio.java
+- [X] T013 [US2] Crear la API en periodo/PeriodoControlador.java según contracts/api.md
 
 ## Phase 4: Polish
 
-- [ ] T014 Ejecutar los pasos de specs/002-docentes-periodos/quickstart.md
+- [X] T014 Ejecutar los pasos de specs/002-docentes-periodos/quickstart.md
 
 ## Dependencies & Execution Order
 

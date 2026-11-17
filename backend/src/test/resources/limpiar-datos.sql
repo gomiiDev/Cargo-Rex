@@ -1,1 +1,1 @@
-truncate table docente restart identity cascade;
+truncate table docente, periodo_academico restart identity cascade;
