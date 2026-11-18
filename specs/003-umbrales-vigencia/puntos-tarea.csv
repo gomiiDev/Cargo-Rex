@@ -1,0 +1,9 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,no,no,,Phase 1: Foundational,"Crear la tabla, la restricción de solapamiento y los datos de 2026 en backend/src/main/resources/db/migration/V3__umbrales.sql",datos,media,3,agente,plan,no
+T002,no,no,,Phase 1: Foundational,"Crear la entidad en parametros/UmbralRegimen.java según `data-model.md`: `UmbralRegimen.relacionLaboral`, `UmbralRegimen.dedicacion`, `UmbralRegimen.vigenteDesde`, `UmbralRegimen.vigenteHasta`, `UmbralRegimen.norma` y `UmbralRegimen.umbrales`",datos,baja,2,agente,plan,no
+T003,no,no,US1,Phase 2: User Story 1 - Obtener los umbrales que corresponden (P1) 🎯 MVP,"Probar la consulta, los límites de la vigencia y los errores en parametros/UmbralApiTest.java",prueba,media,2,agente,plan,no
+T004,no,no,US1,Phase 2: User Story 1 - Obtener los umbrales que corresponden (P1) 🎯 MVP,Crear la búsqueda por régimen y fecha en parametros/UmbralServicio.java y parametros/UmbralRepositorio.java,logica,media,5,agente,plan,no
+T005,no,no,US1,Phase 2: User Story 1 - Obtener los umbrales que corresponden (P1) 🎯 MVP,Crear la API de consulta en parametros/UmbralControlador.java según contracts/api.md,integracion,baja,4,agente,plan,no
+T006,no,no,US1,Phase 2: User Story 1 - Obtener los umbrales que corresponden (P1) 🎯 MVP,Dar el formato común a los parámetros no válidos en compartido/ManejadorErrores.java,logica,baja,3,agente,plan,no
+T007,no,no,US2,Phase 3: User Story 2 - Impedir vigencias contradictorias (P2),Probar que se rechazan los solapamientos y se aceptan vigencias contiguas en parametros/VigenciaUmbralesTest.java,prueba,media,2,agente,plan,no
+T008,no,no,,Phase 4: Polish,Ejecutar los pasos de specs/003-umbrales-vigencia/quickstart.md,prueba,baja,1,agente,plan,no
