@@ -10,8 +10,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 1: Foundational
 
-- [ ] T001 Crear la tabla, la restricción de solapamiento y los datos de 2026 en backend/src/main/resources/db/migration/V3__umbrales.sql
-- [ ] T002 Crear la entidad en parametros/UmbralRegimen.java según `data-model.md`: `UmbralRegimen.relacionLaboral`, `UmbralRegimen.dedicacion`, `UmbralRegimen.vigenteDesde`, `UmbralRegimen.vigenteHasta`, `UmbralRegimen.norma` y `UmbralRegimen.umbrales`
+- [X] T001 Crear la tabla, la restricción de solapamiento y los datos de 2026 en backend/src/main/resources/db/migration/V3__umbrales.sql
+- [X] T002 Crear la entidad en parametros/UmbralRegimen.java según `data-model.md`: `UmbralRegimen.relacionLaboral`, `UmbralRegimen.dedicacion`, `UmbralRegimen.vigenteDesde`, `UmbralRegimen.vigenteHasta`, `UmbralRegimen.norma` y `UmbralRegimen.umbrales`
 
 ## Phase 2: User Story 1 - Obtener los umbrales que corresponden (P1) 🎯 MVP
 
@@ -26,7 +26,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: insertar un conjunto que se solapa.
 
-- [ ] T007 [US2] Probar que se rechazan los solapamientos y se aceptan vigencias contiguas en parametros/VigenciaUmbralesTest.java
+- [X] T007 [US2] Probar que se rechazan los solapamientos y se aceptan vigencias contiguas en parametros/VigenciaUmbralesTest.java
 
 ## Phase 4: Polish
 
