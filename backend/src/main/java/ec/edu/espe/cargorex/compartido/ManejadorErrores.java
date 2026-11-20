@@ -2,6 +2,7 @@ package ec.edu.espe.cargorex.compartido;
 
 import java.util.Arrays;
 import java.util.List;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -50,14 +52,27 @@ public class ManejadorErrores extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         ProblemDetail cuerpo = e.getCause() instanceof InvalidFormatException formato && !formato.getPath().isEmpty()
-                ? datosNoValidos(List.of(errorDeFormato(formato)))
+                ? datosNoValidos(List.of(errorDeFormato(
+                        formato.getPath().getLast().getPropertyName(), formato.getTargetType())))
                 : problema(HttpStatus.BAD_REQUEST, "Datos no válidos", "El cuerpo de la petición no se puede leer");
         return handleExceptionInternal(e, cuerpo, headers, status, request);
     }
 
-    private static ErrorDeCampo errorDeFormato(InvalidFormatException e) {
-        String campo = e.getPath().getLast().getPropertyName();
-        Class<?> tipo = e.getTargetType();
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException e, HttpHeaders headers,
+            HttpStatusCode status, WebRequest request) {
+        var error = errorDeFormato(e.getPropertyName(), e.getRequiredType());
+        return handleExceptionInternal(e, datosNoValidos(List.of(error)), headers, status, request);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(MissingServletRequestParameterException e,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        var error = new ErrorDeCampo(e.getParameterName(), "es obligatorio");
+        return handleExceptionInternal(e, datosNoValidos(List.of(error)), headers, status, request);
+    }
+
+    private static ErrorDeCampo errorDeFormato(String campo, Class<?> tipo) {
         String mensaje = tipo != null && tipo.isEnum()
                 ? "debe ser uno de estos valores: " + String.join(", ",
                         Arrays.stream(tipo.getEnumConstants()).map(Object::toString).toList())

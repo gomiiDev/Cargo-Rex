@@ -46,7 +46,6 @@ La petición es igual, sin `id`.
   "title": "Datos no válidos",
   "status": 400,
   "detail": "Revise los campos indicados",
-  "instance": "/api/docentes",
   "errores": [{ "campo": "nombres", "mensaje": "es obligatorio" }]
 }
 ```
