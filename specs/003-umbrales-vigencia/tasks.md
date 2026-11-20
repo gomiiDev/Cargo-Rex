@@ -17,10 +17,10 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: consultar los umbrales de 2026 por la API.
 
-- [ ] T003 [US1] Probar la consulta, los límites de la vigencia y los errores en parametros/UmbralApiTest.java
-- [ ] T004 [US1] Crear la búsqueda por régimen y fecha en parametros/UmbralServicio.java y parametros/UmbralRepositorio.java
-- [ ] T005 [US1] Crear la API de consulta en parametros/UmbralControlador.java según contracts/api.md
-- [ ] T006 [US1] Dar el formato común a los parámetros no válidos en compartido/ManejadorErrores.java
+- [X] T003 [US1] Probar la consulta, los límites de la vigencia y los errores en parametros/UmbralApiTest.java
+- [X] T004 [US1] Crear la búsqueda por régimen y fecha en parametros/UmbralServicio.java y parametros/UmbralRepositorio.java
+- [X] T005 [US1] Crear la API de consulta en parametros/UmbralControlador.java según contracts/api.md
+- [X] T006 [US1] Dar el formato común a los parámetros no válidos en compartido/ManejadorErrores.java
 
 ## Phase 3: User Story 2 - Impedir vigencias contradictorias (P2)
 
@@ -30,7 +30,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 4: Polish
 
-- [ ] T008 Ejecutar los pasos de specs/003-umbrales-vigencia/quickstart.md
+- [X] T008 Ejecutar los pasos de specs/003-umbrales-vigencia/quickstart.md
 
 ## Dependencies & Execution Order
 
