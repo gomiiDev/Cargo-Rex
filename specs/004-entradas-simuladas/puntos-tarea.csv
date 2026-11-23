@@ -1,0 +1,9 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,no,no,,Phase 1: Foundational,"Definir las entradas en cargahoraria/EntradaDocencia.java, cargahoraria/EntradaInvestigacion.java, cargahoraria/EntradaVinculacion.java, cargahoraria/EntradaGestion.java y cargahoraria/HorasDocencia.java",logica,media,5,agente,plan,no
+T002,no,no,US1,Phase 2: User Story 1 - Obtener las horas de cada actividad (P1) 🎯 MVP,Probar las horas de las cuatro actividades en integracion/EntradasSimuladasTest.java,prueba,baja,1,agente,plan,no
+T003,no,no,US1,Phase 2: User Story 1 - Obtener las horas de cada actividad (P1) 🎯 MVP,Crear los datos de C-01 a C-10 y del docente incompleto en backend/src/main/resources/simulacion/horas.yaml,datos,baja,2,agente,plan,no
+T004,no,no,US1,Phase 2: User Story 1 - Obtener las horas de cada actividad (P1) 🎯 MVP,Leer y comprobar los datos en integracion/DatosSimulados.java según la tabla «Registro simulado» de `data-model.md`,logica,media,5,agente,plan,no
+T005,no,no,US1,Phase 2: User Story 1 - Obtener las horas de cada actividad (P1) 🎯 MVP,"Crear las cuatro entradas simuladas en integracion/DocenciaSimulada.java, integracion/InvestigacionSimulada.java, integracion/VinculacionSimulada.java e integracion/GestionSimulada.java",integracion,media,6,agente,plan,no
+T006,no,no,US2,Phase 3: User Story 2 - Distinguir «sin datos» de «0 horas» (P1),Probar los datos ausentes en integracion/EntradasSimuladasTest.java,prueba,baja,1,agente,plan,no
+T007,no,no,US2,Phase 3: User Story 2 - Distinguir «sin datos» de «0 horas» (P1),Probar que se rechazan los registros repetidos y las horas negativas en integracion/DatosSimuladosTest.java,prueba,baja,1,agente,plan,no
+T008,no,no,,Phase 4: Polish,Ejecutar los pasos de specs/004-entradas-simuladas/quickstart.md,prueba,baja,1,agente,plan,no
