@@ -10,7 +10,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 1: Foundational
 
-- [ ] T001 Definir las entradas en cargahoraria/EntradaDocencia.java, cargahoraria/EntradaInvestigacion.java, cargahoraria/EntradaVinculacion.java, cargahoraria/EntradaGestion.java y cargahoraria/HorasDocencia.java
+- [X] T001 Definir las entradas en cargahoraria/EntradaDocencia.java, cargahoraria/EntradaInvestigacion.java, cargahoraria/EntradaVinculacion.java, cargahoraria/EntradaGestion.java y cargahoraria/HorasDocencia.java
 
 ## Phase 2: User Story 1 - Obtener las horas de cada actividad (P1) 🎯 MVP
 
