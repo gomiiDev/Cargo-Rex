@@ -17,8 +17,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 **Independent Test**: pedir las horas de un docente simulado.
 
 - [ ] T002 [US1] Probar las horas de las cuatro actividades en integracion/EntradasSimuladasTest.java
-- [ ] T003 [US1] Crear los datos de C-01 a C-10 y del docente incompleto en backend/src/main/resources/simulacion/horas.yaml
-- [ ] T004 [US1] Leer y comprobar los datos en integracion/DatosSimulados.java según la tabla «Registro simulado» de `data-model.md`
+- [X] T003 [US1] Crear los datos de C-01 a C-10 y del docente incompleto en backend/src/main/resources/simulacion/horas.yaml
+- [X] T004 [US1] Leer y comprobar los datos en integracion/DatosSimulados.java según la tabla «Registro simulado» de `data-model.md`
 - [ ] T005 [US1] Crear las cuatro entradas simuladas en integracion/DocenciaSimulada.java, integracion/InvestigacionSimulada.java, integracion/VinculacionSimulada.java e integracion/GestionSimulada.java
 
 ## Phase 3: User Story 2 - Distinguir «sin datos» de «0 horas» (P1)
@@ -26,7 +26,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 **Independent Test**: pedir un dato que es 0 y otro que falta.
 
 - [ ] T006 [US2] Probar los datos ausentes en integracion/EntradasSimuladasTest.java
-- [ ] T007 [US2] Probar que se rechazan los registros repetidos y las horas negativas en integracion/DatosSimuladosTest.java
+- [X] T007 [US2] Probar que se rechazan los registros repetidos y las horas negativas en integracion/DatosSimuladosTest.java
 
 ## Phase 4: Polish
 
