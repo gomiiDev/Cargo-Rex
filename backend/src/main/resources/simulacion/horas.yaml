@@ -1,0 +1,70 @@
+# Horas simuladas de los sistemas externos (D-03, S-01). Ya están calculadas, en horas por semana.
+# Una actividad que no aparece significa «sin datos», no 0 horas (S-04).
+# Los docentes 1700000001 a 1700000010 reproducen los casos C-01 a C-10 de docs/reglas-negocio.md.
+cargorex:
+  simulacion:
+    registros:
+      - docente: "1700000001" # C-01
+        periodo: "2026-2"
+        docencia: {clase: 20, otras: 20}
+        investigacion: 0
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000002" # C-02
+        periodo: "2026-2"
+        docencia: {clase: 8, otras: 32}
+        investigacion: 0
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000003" # C-03
+        periodo: "2026-2"
+        docencia: {clase: 7, otras: 33}
+        investigacion: 0
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000004" # C-04
+        periodo: "2026-2"
+        docencia: {clase: 10, otras: 10}
+        investigacion: 10
+        vinculacion: 4
+        gestion: 6
+      - docente: "1700000005" # C-05
+        periodo: "2026-2"
+        docencia: {clase: 3, otras: 3}
+        investigacion: 24
+        vinculacion: 10
+        gestion: 0
+      - docente: "1700000006" # C-06
+        periodo: "2026-2"
+        docencia: {clase: 3, otras: 3}
+        investigacion: 34
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000007" # C-07
+        periodo: "2026-2"
+        docencia: {clase: 2, otras: 2}
+        investigacion: 26
+        vinculacion: 10
+        gestion: 0
+      - docente: "1700000008" # C-08
+        periodo: "2026-2"
+        docencia: {clase: 21, otras: 13}
+        investigacion: 6
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000009" # C-09
+        periodo: "2026-2"
+        docencia: {clase: 10, otras: 10}
+        investigacion: 19
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000010" # C-10
+        periodo: "2026-2"
+        docencia: {clase: 10, otras: 10}
+        investigacion: 21
+        vinculacion: 0
+        gestion: 0
+      - docente: "1700000011" # sin datos de investigación ni de gestión
+        periodo: "2026-2"
+        docencia: {clase: 10, otras: 10}
+        vinculacion: 0
