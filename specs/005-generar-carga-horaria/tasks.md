@@ -10,7 +10,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 ## Phase 1: Foundational
 
-- [ ] T001 Crear el error 422 en compartido/NoProcesableException.java y compartido/ManejadorErrores.java
+- [X] T001 Crear el error 422 en compartido/NoProcesableException.java y compartido/ManejadorErrores.java
 - [ ] T002 Crear las tablas en backend/src/main/resources/db/migration/V4__cargas_horarias.sql
 - [ ] T003 Crear la entidad en cargahoraria/CargaHoraria.java y el repositorio en cargahoraria/CargaHorariaRepositorio.java según `data-model.md`: `CargaHoraria.docente`, `CargaHoraria.periodo`, `CargaHoraria.horas`, `CargaHoraria.umbrales`, `CargaHoraria.norma`, `CargaHoraria.incumplimientos`, `CargaHoraria.generadaEn`, `Incumplimiento.regla` e `Incumplimiento.mensaje`
 
@@ -18,8 +18,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 **Independent Test**: generar la carga de un docente con datos simulados.
 
-- [ ] T004 [US1] Probar que se reúnen las horas y se indican todas las que faltan en cargahoraria/RecolectorHorasTest.java
-- [ ] T005 [US1] Reunir las horas de las cuatro entradas en cargahoraria/RecolectorHoras.java
+- [X] T004 [US1] Probar que se reúnen las horas y se indican todas las que faltan en cargahoraria/RecolectorHorasTest.java
+- [X] T005 [US1] Reunir las horas de las cuatro entradas en cargahoraria/RecolectorHoras.java
 - [ ] T006 [US1] Generar, validar y guardar la carga en cargahoraria/CargaHorariaServicio.java
 - [ ] T007 [US1] Probar la generación y sus errores en cargahoraria/CargaHorariaApiTest.java
 - [ ] T008 [US1] Crear la operación de generar en cargahoraria/CargaHorariaControlador.java, cargahoraria/PeticionCargaHoraria.java y cargahoraria/RespuestaCargaHoraria.java según contracts/api.md

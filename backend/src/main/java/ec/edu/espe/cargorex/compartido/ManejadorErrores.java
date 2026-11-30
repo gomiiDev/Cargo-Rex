@@ -32,6 +32,11 @@ public class ManejadorErrores extends ResponseEntityExceptionHandler {
         return problema(HttpStatus.CONFLICT, "Conflicto", e.getMessage());
     }
 
+    @ExceptionHandler
+    ProblemDetail noProcesable(NoProcesableException e) {
+        return problema(HttpStatus.UNPROCESSABLE_CONTENT, "No se puede completar", e.getMessage());
+    }
+
     /** Dos peticiones simultáneas pueden superar la comprobación del servicio; la base de datos rechaza la segunda. */
     @ExceptionHandler
     ProblemDetail integridad(DataIntegrityViolationException e) {
