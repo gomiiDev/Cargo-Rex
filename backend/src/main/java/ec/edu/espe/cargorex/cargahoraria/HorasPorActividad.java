@@ -1,9 +1,12 @@
 package ec.edu.espe.cargorex.cargahoraria;
 
+import jakarta.persistence.Embeddable;
+
 /**
  * Horas semanales de un docente por actividad (RN-04). La docencia se divide en horas de clase y otras horas
  * de docencia porque los umbrales solo se aplican a las de clase (D-02).
  */
+@Embeddable
 public record HorasPorActividad(int clase, int otrasDocencia, int investigacion, int vinculacion, int gestion) {
 
     public HorasPorActividad {

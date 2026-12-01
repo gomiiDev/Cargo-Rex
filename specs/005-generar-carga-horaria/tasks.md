@@ -11,8 +11,8 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 ## Phase 1: Foundational
 
 - [X] T001 Crear el error 422 en compartido/NoProcesableException.java y compartido/ManejadorErrores.java
-- [ ] T002 Crear las tablas en backend/src/main/resources/db/migration/V4__cargas_horarias.sql
-- [ ] T003 Crear la entidad en cargahoraria/CargaHoraria.java y el repositorio en cargahoraria/CargaHorariaRepositorio.java según `data-model.md`: `CargaHoraria.docente`, `CargaHoraria.periodo`, `CargaHoraria.horas`, `CargaHoraria.umbrales`, `CargaHoraria.norma`, `CargaHoraria.incumplimientos`, `CargaHoraria.generadaEn`, `Incumplimiento.regla` e `Incumplimiento.mensaje`
+- [X] T002 Crear las tablas en backend/src/main/resources/db/migration/V4__cargas_horarias.sql
+- [X] T003 Crear la entidad en cargahoraria/CargaHoraria.java y el repositorio en cargahoraria/CargaHorariaRepositorio.java según `data-model.md`: `CargaHoraria.docente`, `CargaHoraria.periodo`, `CargaHoraria.horas`, `CargaHoraria.umbrales`, `CargaHoraria.norma`, `CargaHoraria.incumplimientos`, `CargaHoraria.generadaEn`, `Incumplimiento.regla` e `Incumplimiento.mensaje`
 
 ## Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP
 
