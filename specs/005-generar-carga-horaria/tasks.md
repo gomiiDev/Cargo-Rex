@@ -20,7 +20,7 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 
 - [X] T004 [US1] Probar que se reúnen las horas y se indican todas las que faltan en cargahoraria/RecolectorHorasTest.java
 - [X] T005 [US1] Reunir las horas de las cuatro entradas en cargahoraria/RecolectorHoras.java
-- [ ] T006 [US1] Generar, validar y guardar la carga en cargahoraria/CargaHorariaServicio.java
+- [X] T006 [US1] Generar, validar y guardar la carga en cargahoraria/CargaHorariaServicio.java
 - [ ] T007 [US1] Probar la generación y sus errores en cargahoraria/CargaHorariaApiTest.java
 - [ ] T008 [US1] Crear la operación de generar en cargahoraria/CargaHorariaControlador.java, cargahoraria/PeticionCargaHoraria.java y cargahoraria/RespuestaCargaHoraria.java según contracts/api.md
 
