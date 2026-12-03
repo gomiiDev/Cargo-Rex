@@ -21,19 +21,19 @@ Las rutas parten de `backend/src/main/java/ec/edu/espe/cargorex/` (código) y `b
 - [X] T004 [US1] Probar que se reúnen las horas y se indican todas las que faltan en cargahoraria/RecolectorHorasTest.java
 - [X] T005 [US1] Reunir las horas de las cuatro entradas en cargahoraria/RecolectorHoras.java
 - [X] T006 [US1] Generar, validar y guardar la carga en cargahoraria/CargaHorariaServicio.java
-- [ ] T007 [US1] Probar la generación y sus errores en cargahoraria/CargaHorariaApiTest.java
-- [ ] T008 [US1] Crear la operación de generar en cargahoraria/CargaHorariaControlador.java, cargahoraria/PeticionCargaHoraria.java y cargahoraria/RespuestaCargaHoraria.java según contracts/api.md
+- [X] T007 [US1] Probar la generación y sus errores en cargahoraria/CargaHorariaApiTest.java
+- [X] T008 [US1] Crear la operación de generar en cargahoraria/CargaHorariaControlador.java, cargahoraria/PeticionCargaHoraria.java y cargahoraria/RespuestaCargaHoraria.java según contracts/api.md
 
 ## Phase 3: User Story 2 - Consultar las cargas guardadas (P2)
 
 **Independent Test**: filtrar cargas por docente y por periodo.
 
-- [ ] T009 [US2] Probar la consulta, los filtros y la copia de los umbrales en cargahoraria/CargaHorariaApiTest.java
-- [ ] T010 [US2] Crear las consultas en cargahoraria/CargaHorariaServicio.java y cargahoraria/CargaHorariaControlador.java
+- [X] T009 [US2] Probar la consulta, los filtros y la copia de los umbrales en cargahoraria/CargaHorariaApiTest.java
+- [X] T010 [US2] Crear las consultas en cargahoraria/CargaHorariaServicio.java y cargahoraria/CargaHorariaControlador.java
 
 ## Phase 4: Polish
 
-- [ ] T011 Ejecutar los pasos de specs/005-generar-carga-horaria/quickstart.md
+- [X] T011 Ejecutar los pasos de specs/005-generar-carga-horaria/quickstart.md
 
 ## Dependencies & Execution Order
 
