@@ -1,0 +1,12 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,si,no,,Phase 1: Foundational,Crear el error 422 en compartido/NoProcesableException.java y compartido/ManejadorErrores.java,logica,baja,3,agente,plan,no
+T002,si,no,,Phase 1: Foundational,Crear las tablas en backend/src/main/resources/db/migration/V4__cargas_horarias.sql,datos,baja,2,agente,plan,no
+T003,si,no,,Phase 1: Foundational,"Crear la entidad en cargahoraria/CargaHoraria.java y el repositorio en cargahoraria/CargaHorariaRepositorio.java según `data-model.md`: `CargaHoraria.docente`, `CargaHoraria.periodo`, `CargaHoraria.horas`, `CargaHoraria.umbrales`, `CargaHoraria.norma`, `CargaHoraria.incumplimientos`, `CargaHoraria.generadaEn`, `Incumplimiento.regla` e `Incumplimiento.mensaje`",datos,media,3,agente,plan,no
+T004,si,no,US1,Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP,Probar que se reúnen las horas y se indican todas las que faltan en cargahoraria/RecolectorHorasTest.java,prueba,baja,1,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP,Reunir las horas de las cuatro entradas en cargahoraria/RecolectorHoras.java,logica,media,5,agente,plan,no
+T006,si,no,US1,Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP,"Generar, validar y guardar la carga en cargahoraria/CargaHorariaServicio.java",logica,media,5,agente,plan,no
+T007,si,no,US1,Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP,Probar la generación y sus errores en cargahoraria/CargaHorariaApiTest.java,prueba,media,2,agente,plan,no
+T008,si,no,US1,Phase 2: User Story 1 - Generar la carga de un docente (P1) 🎯 MVP,"Crear la operación de generar en cargahoraria/CargaHorariaControlador.java, cargahoraria/PeticionCargaHoraria.java y cargahoraria/RespuestaCargaHoraria.java según contracts/api.md",integracion,media,6,agente,plan,no
+T009,si,no,US2,Phase 3: User Story 2 - Consultar las cargas guardadas (P2),"Probar la consulta, los filtros y la copia de los umbrales en cargahoraria/CargaHorariaApiTest.java",prueba,media,2,agente,plan,no
+T010,si,no,US2,Phase 3: User Story 2 - Consultar las cargas guardadas (P2),Crear las consultas en cargahoraria/CargaHorariaServicio.java y cargahoraria/CargaHorariaControlador.java,integracion,baja,4,agente,plan,no
+T011,si,no,,Phase 4: Polish,Ejecutar los pasos de specs/005-generar-carga-horaria/quickstart.md,prueba,baja,1,agente,plan,no
