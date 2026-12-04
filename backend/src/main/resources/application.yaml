@@ -21,3 +21,9 @@ management:
     web:
       exposure:
         include: health
+
+springdoc:
+  # Los errores se documentan en cada operación (RespuestasDeError)
+  override-with-generic-response: false
+  swagger-ui:
+    path: /api-docs

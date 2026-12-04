@@ -72,6 +72,12 @@ No hace falta instalar Maven: `./mvnw` lo descarga.
    curl localhost:8080/actuator/health
    ```
 
+### Documentación de la API
+
+Con el backend arrancado, la API se puede consultar y probar en <http://localhost:8080/api-docs>. El contrato OpenAPI, útil para generar el cliente de Angular, está en <http://localhost:8080/v3/api-docs>.
+
+### Pruebas y configuración
+
 Para ejecutar las pruebas, use `./mvnw verify` desde `backend/`. Crean su propia base de datos temporal.
 
 Los datos de conexión predeterminados sirven para desarrollo local. Para cambiarlos, copie `.env.example` como `.env`.
