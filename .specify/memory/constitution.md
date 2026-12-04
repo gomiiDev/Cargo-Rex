@@ -47,9 +47,22 @@ contradicen.
 
 **Motivo**: los casos de referencia son la defensa principal frente a los retrocesos.
 
+### VI. El frontend muestra, no decide
+
+- El frontend NO DEBE repetir las reglas `RN-` ni sus umbrales. Muestra lo que responde la API.
+- Solo DEBE validar lo que ayuda a rellenar un formulario: campos obligatorios, longitudes y fechas.
+- Los tipos de la API DEBEN generarse desde el contrato OpenAPI. NO DEBEN escribirse a mano.
+- Una carga válida, una no válida y una que no se pudo generar DEBEN distinguirse con texto, no solo
+  con color.
+
+**Motivo**: si las reglas viven en dos sitios, acabarán por contradecirse.
+
 ## Restricciones técnicas
 
 - Java 25, Spring Boot 4.2, Maven, PostgreSQL 18 y Flyway.
+- Frontend: Angular 22, Angular Material, Vitest y Playwright.
+- La aplicación es solo para ordenador.
+- Las comprobaciones automáticas de accesibilidad siguen WCAG 2.1 AA.
 - El esquema solo cambia con migraciones nuevas. Una migración integrada en `main` NO DEBE editarse.
 - La validación DEBE hacerse en el backend, aunque el frontend la repita.
 - Los errores de la API DEBEN seguir un formato común (RFC 9457).
@@ -61,6 +74,8 @@ contradicen.
 - Toda funcionalidad DEBE tener especificación, plan y tareas antes que código.
 - Cada funcionalidad se desarrolla en su rama `NNN-nombre` y se integra en `main` al cumplir los
   criterios de aceptación de su issue.
+- Una funcionalidad del frontend se integra en la rama `frontend`, y esta se integra en `main` al
+  completar el alcance del frontend.
 - Los commits usan el número de la funcionalidad como ámbito: `feat(001): ...`.
 - Un commit que elimina o reescribe código DEBE terminar con `Causa: requisito|defecto|refactor`.
 
@@ -72,4 +87,4 @@ contradicen.
   añade uno, PARCHE si solo se aclara.
 - Cada `plan.md` DEBE comprobar el cumplimiento de estos principios y justificar toda excepción.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.1.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
