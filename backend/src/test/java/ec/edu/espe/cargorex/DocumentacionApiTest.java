@@ -57,6 +57,30 @@ class DocumentacionApiTest {
         }
     }
 
+    @Test
+    @DisplayName("Los campos de las respuestas son obligatorios y los de las peticiones no cambian")
+    void camposDeLasRespuestasObligatorios() throws Exception {
+        String documento = documento();
+        for (String respuesta : List.of("RespuestaDocente", "RespuestaPeriodo", "RespuestaUmbral",
+                "RespuestaCargaHoraria", "HorasPorActividad", "Umbrales", "ReglaIncumplida")) {
+            Map<String, Object> propiedades = JsonPath.read(documento,
+                    "$.components.schemas." + respuesta + ".properties");
+            assertThat(obligatorios(documento, respuesta)).as(respuesta)
+                    .containsExactlyInAnyOrderElementsOf(propiedades.keySet());
+        }
+
+        assertThat(obligatorios(documento, "DatosDocente"))
+                .containsExactlyInAnyOrder("identificacion", "nombres", "apellidos", "relacionLaboral", "dedicacion");
+        assertThat(obligatorios(documento, "DatosPeriodo"))
+                .containsExactlyInAnyOrder("codigo", "nombre", "fechaInicio", "fechaFin");
+        assertThat(obligatorios(documento, "PeticionCargaHoraria"))
+                .containsExactlyInAnyOrder("docenteId", "periodoId");
+    }
+
+    private static List<String> obligatorios(String documento, String esquema) {
+        return JsonPath.read(documento, "$.components.schemas." + esquema + ".required");
+    }
+
     private String documento() throws Exception {
         var respuesta = api.get().uri("/v3/api-docs").exchange();
         assertThat(respuesta).hasStatusOk();
