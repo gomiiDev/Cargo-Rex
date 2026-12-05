@@ -12,7 +12,7 @@
   "max_horas_sesion_automatica": 4,
   "minutos_inactividad_pausa": 30,
   "directorio_specs": "specs",
-  "rutas_excluidas": ["specs/", "docs/", "metricas/", ".specify/", ".agents/", ".github/", ".claude/"],
+  "rutas_excluidas": ["specs/", "docs/", "metricas/", ".specify/", ".agents/", ".github/", ".claude/", "frontend/src/app/api/"],
   "archivos_excluidos": "(^|/)(package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|poetry\\.lock|Cargo\\.lock)$",
   "extensiones_codigo": ["js", "mjs", "cjs", "ts", "tsx", "jsx", "vue", "svelte", "py", "java", "kt", "cs",
                          "go", "rs", "rb", "php", "swift", "dart", "c", "cpp", "h", "ps1", "sh", "sql",

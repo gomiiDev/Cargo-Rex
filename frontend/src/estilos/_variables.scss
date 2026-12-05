@@ -1,0 +1,31 @@
+// Identidad visual de Cargo-Rex: el único archivo con colores, bordes, sombras y fuentes (F-03).
+// Para cambiar el aspecto de la aplicación, cambie estos valores. El texto sobre colores es siempre la tinta.
+
+$tinta: #111111; // texto, bordes y sombras
+$fondo: #f6f4ee; // fondo de la página (contraste con la tinta 17,2)
+$papel: #ffffff; // formularios y tablas (18,9)
+$acento: #ffd23f; // acción principal y sección activa (13,1)
+$valida: #b9f0c6; // carga válida (14,7)
+$no-valida: #ffb4ab; // carga no válida (11,1)
+$no-generada: #d6d6d6; // carga que no se pudo generar (13,0)
+$error: #b3261e; // mensajes de error sobre blanco (6,5)
+
+$fuente: 'Space Grotesk Variable', sans-serif;
+
+// Propiedades CSS que usan los componentes. Se publican en la raíz desde styles.scss.
+@mixin propiedades {
+  --tinta: #{$tinta};
+  --fondo: #{$fondo};
+  --papel: #{$papel};
+  --acento: #{$acento};
+  --valida: #{$valida};
+  --no-valida: #{$no-valida};
+  --no-generada: #{$no-generada};
+  --error: #{$error};
+  --borde: 2px solid var(--tinta);
+  --linea: 1px solid var(--tinta);
+  --sombra: 5px 5px 0 var(--tinta);
+  --desplazamiento-sombra: translate(5px, 5px);
+  --foco: 3px solid var(--tinta);
+  --fuente: #{$fuente};
+}
