@@ -1,59 +1,69 @@
-# CargoRexFrontend
+# Frontend de Cargo-Rex
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Aplicación Angular para quien asigna la carga horaria: registra docentes y periodos, consulta los umbrales, genera la carga de un docente y consulta las cargas guardadas.
 
-## Development server
+> **No tiene inicio de sesión ni permisos** (decisión F-01). No la publique fuera de su equipo sin añadirlos.
 
-To start a local development server, run:
+Está pensada solo para ordenador: pantallas de 1280 px o más, y se puede usar a 1024 px y con un zoom del 200 %.
 
-```bash
-ng serve
-```
+## Requisitos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Herramienta | Versión |
+|---|---|
+| Node.js | 24.15 o posterior |
+| npm | 11 |
+| Backend | En marcha en `localhost:8080` (ver el README de la raíz) |
 
-## Code scaffolding
+## Puesta en marcha
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Desde `frontend/`:
 
 ```bash
-ng generate --help
+npm ci
+npm start
 ```
 
-## Building
+Abra <http://localhost:4200>. En desarrollo, las peticiones a `/api` llegan al backend a través del proxy de Angular (`proxy.conf.json`). El backend no admite peticiones de otros orígenes y no hace falta cambiarlo.
 
-To build the project run:
+Si el backend no está en marcha, la aplicación muestra «Sin conexión» y permite reintentar.
+
+## Comandos
+
+| Comando | Para qué |
+|---|---|
+| `npm start` | Servidor de desarrollo en el puerto 4200, con el proxy |
+| `npm run build` | Compilación en `dist/` |
+| `npm test` | Pruebas unitarias con Vitest, una sola ejecución |
+| `npm run tipos` | Regenera `src/app/api/tipos.ts` desde `openapi.json` |
+
+## Tipos de la API
+
+Los tipos de los datos de la API se generan desde el contrato OpenAPI del backend. No se escriben a mano ni se edita `src/app/api/tipos.ts`. Si el contrato cambia:
 
 ```bash
-ng build
+curl -s localhost:8080/v3/api-docs -o openapi.json
+npm run tipos
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+`openapi-typescript` se ejecuta con `npx` y no se instala: exige TypeScript 5 y el proyecto usa TypeScript 6.
 
-## Running unit tests
+## Estructura
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/
+├── estilos/_variables.scss   colores, bordes, sombras y fuente: el único archivo con colores
+├── styles.scss               tema de Angular Material y estilos globales
+└── app/
+    ├── api/tipos.ts          generado desde openapi.json
+    ├── cargas/               generar la carga y cargas guardadas
+    ├── docentes/
+    ├── periodos/
+    ├── umbrales/
+    └── compartido/           errores, páginas comunes
 ```
 
-## Running end-to-end tests
+Cada sección se carga de forma diferida. Los errores de la API se traducen en un solo lugar, `compartido/errores/error-api.ts`, y se muestran con `AvisoError`.
 
-For end-to-end (e2e) testing, run:
+## Aspecto
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Diseño neutro, minimalista y neobrutalista: bordes negros, esquinas rectas, color plano y una sola sombra dura por pantalla. Para adaptarlo a otra identidad, cambie los valores de `src/estilos/_variables.scss`. La fuente, Space Grotesk, se sirve desde el proyecto: la aplicación no usa servicios externos.
