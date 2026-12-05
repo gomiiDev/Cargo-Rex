@@ -1,11 +1,8 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'estilos/variables' as v;
 
 html {
+  @include v.propiedades;
   height: 100%;
   @include mat.theme(
     (
@@ -13,27 +10,127 @@ html {
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: v.$fuente,
+        brand-family: v.$fuente,
+      ),
       density: 0,
+    )
+  );
+
+  // Material trae esquinas redondeadas y sombras suaves: se quitan (sección 7 del traspaso).
+  @include mat.theme-overrides(
+    (
+      primary: v.$tinta,
+      on-primary: v.$papel,
+      surface: v.$fondo,
+      on-surface: v.$tinta,
+      outline: v.$tinta,
+      corner-extra-small: 0,
+      corner-small: 0,
+      corner-medium: 0,
+      corner-large: 0,
+      corner-extra-large: 0,
+      corner-full: 0,
+      level0: none,
+      level1: none,
+      level2: none,
+      level3: none,
+      level4: none,
+      level5: none,
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 0,
+      outlined-outline-width: 2px,
     )
   );
 }
 
 body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
   color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
-  height: 100%;
+  min-height: 100%;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.5;
 }
-/* You can add global styles to this file, and also import other style files */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 2.75rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+a {
+  color: inherit;
+}
+
+// Foco visible en todos los controles, separado del borde.
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: 3px;
+}
+
+// Horas y cifras alineadas en columnas.
+.horas {
+  font-variant-numeric: tabular-nums;
+}
+
+// Acción principal de una pantalla.
+.accion-principal {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--acento),
+      filled-label-text-color: var(--tinta),
+      filled-label-text-weight: 700,
+    )
+  );
+  border: var(--borde);
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out;
+}
+
+// El único elemento con sombra dura de cada pantalla: la acción principal o el resultado.
+.con-sombra {
+  box-shadow: var(--sombra);
+}
+
+// Al pulsarla, la acción principal se desplaza hacia su sombra.
+.accion-principal.con-sombra:active {
+  transform: var(--desplazamiento-sombra);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .accion-principal.con-sombra:active {
+    transform: none;
+  }
+}

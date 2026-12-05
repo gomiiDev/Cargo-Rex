@@ -23,13 +23,8 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
             "styles": [
+              "node_modules/@fontsource-variable/space-grotesk/index.css",
               "src/styles.scss"
             ]
           },
