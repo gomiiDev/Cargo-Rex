@@ -46,6 +46,32 @@ html {
       outlined-outline-width: 2px,
     )
   );
+  @include mat.form-field-overrides(
+    (
+      outlined-outline-color: var(--tinta),
+      outlined-hover-outline-color: var(--tinta),
+      outlined-focus-outline-color: var(--tinta),
+      outlined-outline-width: 2px,
+      outlined-focus-outline-width: 3px,
+      outlined-label-text-color: var(--tinta),
+      outlined-hover-label-text-color: var(--tinta),
+      outlined-focus-label-text-color: var(--tinta),
+      outlined-input-text-color: var(--tinta),
+      outlined-error-outline-color: var(--error),
+      outlined-error-hover-outline-color: var(--error),
+      outlined-error-focus-outline-color: var(--error),
+      outlined-error-label-text-color: var(--error),
+      outlined-error-hover-label-text-color: var(--error),
+      outlined-error-focus-label-text-color: var(--error),
+      error-text-color: var(--error),
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--papel),
+      enabled-arrow-color: var(--tinta),
+    )
+  );
   @include mat.table-overrides(
     (
       background-color: var(--papel),

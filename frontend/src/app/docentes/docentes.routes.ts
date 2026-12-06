@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { rutaPendiente } from '../compartido/pagina-pendiente';
+
+const formulario = () => import('./formulario-docente').then((m) => m.FormularioDocente);
 
 export default [
   {
@@ -7,6 +8,6 @@ export default [
     title: 'Docentes · Cargo-Rex',
     loadComponent: () => import('./lista-docentes').then((m) => m.ListaDocentes),
   },
-  rutaPendiente('nuevo', 'Registrar docente'),
-  rutaPendiente(':id', 'Corregir docente'),
+  { path: 'nuevo', title: 'Registrar docente · Cargo-Rex', loadComponent: formulario },
+  { path: ':id', title: 'Corregir docente · Cargo-Rex', loadComponent: formulario },
 ] satisfies Routes;
