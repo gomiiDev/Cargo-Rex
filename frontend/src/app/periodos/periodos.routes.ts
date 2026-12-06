@@ -1,7 +1,14 @@
 import { Routes } from '@angular/router';
-import { rutaPendiente } from '../compartido/pagina-pendiente';
 
 export default [
-  rutaPendiente('', 'Periodos académicos'),
-  rutaPendiente('nuevo', 'Registrar periodo'),
+  {
+    path: '',
+    title: 'Periodos académicos · Cargo-Rex',
+    loadComponent: () => import('./lista-periodos').then((m) => m.ListaPeriodos),
+  },
+  {
+    path: 'nuevo',
+    title: 'Registrar periodo · Cargo-Rex',
+    loadComponent: () => import('./formulario-periodo').then((m) => m.FormularioPeriodo),
+  },
 ] satisfies Routes;

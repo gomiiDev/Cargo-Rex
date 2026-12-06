@@ -1,9 +1,9 @@
 tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
-T001,no,no,,Phase 1: Foundational,Probar la conversión de fechas (sin desfase por UTC) y el adaptador del calendario en compartido/fechas.spec.ts,prueba,baja,1,agente,plan,no
-T002,no,no,,Phase 1: Foundational,"Crear `fechaLegible`, `aTextoFecha`, `deTextoFecha` y `AdaptadorFechaEcuador` en compartido/fechas.ts",logica,media,5,agente,plan,no
-T003,no,no,,Phase 1: Foundational,Crear el servicio de la API en periodos/periodos-api.ts con `RespuestaPeriodo` y `DatosPeriodo`,integracion,baja,4,agente,plan,no
-T004,no,no,US1,Phase 2: User Story 1 - Ver los periodos registrados (P1) 🎯 MVP,"Probar la lista, las fechas, el estado vacío y el error sin conexión en periodos/lista-periodos.spec.ts",prueba,media,2,agente,plan,no
-T005,no,no,US1,Phase 2: User Story 1 - Ver los periodos registrados (P1) 🎯 MVP,Crear la lista en periodos/lista-periodos.ts y su ruta en periodos/periodos.routes.ts,interfaz,media,5,agente,plan,no
-T006,no,no,US2,Phase 3: User Story 2 - Registrar un periodo (P1),"Probar el registro, las fechas enviadas como texto, la fecha de fin anterior, los errores de campo y el 409 en periodos/formulario-periodo.spec.ts",prueba,media,2,agente,plan,no
-T007,no,no,US2,Phase 3: User Story 2 - Registrar un periodo (P1),"Crear el formulario según data-model.md (`codigo`, `nombre`, `fechaInicio`, `fechaFin`) en periodos/formulario-periodo.ts y su ruta `nuevo`",interfaz,media,5,agente,plan,no
-T008,no,no,,Phase 4: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/009-pantalla-periodos/quickstart.md",prueba,baja,1,agente,plan,no
+T001,si,no,,Phase 1: Foundational,Probar la conversión de fechas (sin desfase por UTC) y el adaptador del calendario en compartido/fechas.spec.ts,prueba,baja,1,agente,plan,no
+T002,si,no,,Phase 1: Foundational,"Crear `fechaLegible`, `aTextoFecha`, `deTextoFecha` y `AdaptadorFechaEcuador` en compartido/fechas.ts",logica,media,5,agente,plan,no
+T003,si,no,,Phase 1: Foundational,Crear el servicio de la API en periodos/periodos-api.ts con `RespuestaPeriodo` y `DatosPeriodo`,integracion,baja,4,agente,plan,no
+T004,si,no,US1,Phase 2: User Story 1 - Ver los periodos registrados (P1) 🎯 MVP,"Probar la lista, las fechas, el estado vacío y el error sin conexión en periodos/lista-periodos.spec.ts",prueba,media,2,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Ver los periodos registrados (P1) 🎯 MVP,Crear la lista en periodos/lista-periodos.ts y su ruta en periodos/periodos.routes.ts,interfaz,media,5,agente,plan,no
+T006,si,no,US2,Phase 3: User Story 2 - Registrar un periodo (P1),"Probar el registro, las fechas enviadas como texto, la fecha de fin anterior, los errores de campo y el 409 en periodos/formulario-periodo.spec.ts",prueba,media,2,agente,plan,no
+T007,si,no,US2,Phase 3: User Story 2 - Registrar un periodo (P1),"Crear el formulario según data-model.md (`codigo`, `nombre`, `fechaInicio`, `fechaFin`) en periodos/formulario-periodo.ts y su ruta `nuevo`",interfaz,media,5,agente,plan,no
+T008,si,no,,Phase 4: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/009-pantalla-periodos/quickstart.md",prueba,baja,1,agente,plan,no

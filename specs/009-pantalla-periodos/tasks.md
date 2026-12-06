@@ -10,27 +10,27 @@ Las rutas parten de `frontend/src/app/`.
 
 ## Phase 1: Foundational
 
-- [ ] T001 Probar la conversión de fechas (sin desfase por UTC) y el adaptador del calendario en compartido/fechas.spec.ts
-- [ ] T002 Crear `fechaLegible`, `aTextoFecha`, `deTextoFecha` y `AdaptadorFechaEcuador` en compartido/fechas.ts
-- [ ] T003 Crear el servicio de la API en periodos/periodos-api.ts con `RespuestaPeriodo` y `DatosPeriodo`
+- [X] T001 Probar la conversión de fechas (sin desfase por UTC) y el adaptador del calendario en compartido/fechas.spec.ts
+- [X] T002 Crear `fechaLegible`, `aTextoFecha`, `deTextoFecha` y `AdaptadorFechaEcuador` en compartido/fechas.ts
+- [X] T003 Crear el servicio de la API en periodos/periodos-api.ts con `RespuestaPeriodo` y `DatosPeriodo`
 
 ## Phase 2: User Story 1 - Ver los periodos registrados (P1) 🎯 MVP
 
 **Independent Test**: la lista muestra los periodos en el orden de la API o, si no hay, ofrece registrar el primero.
 
-- [ ] T004 [US1] Probar la lista, las fechas, el estado vacío y el error sin conexión en periodos/lista-periodos.spec.ts
-- [ ] T005 [US1] Crear la lista en periodos/lista-periodos.ts y su ruta en periodos/periodos.routes.ts
+- [X] T004 [US1] Probar la lista, las fechas, el estado vacío y el error sin conexión en periodos/lista-periodos.spec.ts
+- [X] T005 [US1] Crear la lista en periodos/lista-periodos.ts y su ruta en periodos/periodos.routes.ts
 
 ## Phase 3: User Story 2 - Registrar un periodo (P1)
 
 **Independent Test**: registrar un periodo y ver los avisos de fecha y de código repetido.
 
-- [ ] T006 [US2] Probar el registro, las fechas enviadas como texto, la fecha de fin anterior, los errores de campo y el 409 en periodos/formulario-periodo.spec.ts
-- [ ] T007 [US2] Crear el formulario según data-model.md (`codigo`, `nombre`, `fechaInicio`, `fechaFin`) en periodos/formulario-periodo.ts y su ruta `nuevo`
+- [X] T006 [US2] Probar el registro, las fechas enviadas como texto, la fecha de fin anterior, los errores de campo y el 409 en periodos/formulario-periodo.spec.ts
+- [X] T007 [US2] Crear el formulario según data-model.md (`codigo`, `nombre`, `fechaInicio`, `fechaFin`) en periodos/formulario-periodo.ts y su ruta `nuevo`
 
 ## Phase 4: Polish
 
-- [ ] T008 Ejecutar `npm test`, `npm run build` y los pasos de specs/009-pantalla-periodos/quickstart.md
+- [X] T008 Ejecutar `npm test`, `npm run build` y los pasos de specs/009-pantalla-periodos/quickstart.md
 
 ## Dependencies & Execution Order
 

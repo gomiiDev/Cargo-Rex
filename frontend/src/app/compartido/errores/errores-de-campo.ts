@@ -36,11 +36,17 @@ export function mensajeDeControl(errores: ValidationErrors | null): string {
   if (errores['api']) {
     return errores['api'];
   }
+  if (errores['matDatepickerParse']) {
+    return 'Escriba una fecha válida, por ejemplo 01/10/2026.';
+  }
   if (errores['required']) {
     return 'Es obligatorio.';
   }
   if (errores['maxlength']) {
     return `No puede tener más de ${errores['maxlength'].requiredLength} caracteres.`;
+  }
+  if (errores['fechaPosterior']) {
+    return `Debe ser posterior a la ${errores['fechaPosterior']}.`;
   }
   return 'No es válido.';
 }
