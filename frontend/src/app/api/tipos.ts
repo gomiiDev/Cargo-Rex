@@ -4,1011 +4,1011 @@
  */
 
 export interface paths {
-    "/api/docentes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Consulta un docente */
-        get: operations["obtenerDocente"];
-        /** Actualiza todos los datos de un docente */
-        put: operations["actualizarDocente"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+  '/api/docentes/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/periodos": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Lista los periodos, del más reciente al más antiguo */
-        get: operations["listarPeriodos"];
-        put?: never;
-        /** Registra un periodo */
-        post: operations["registrarPeriodo"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Consulta un docente */
+    get: operations['obtenerDocente'];
+    /** Actualiza todos los datos de un docente */
+    put: operations['actualizarDocente'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/periodos': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/docentes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Lista los docentes por apellidos y nombres */
-        get: operations["listarDocentes"];
-        put?: never;
-        /** Registra un docente */
-        post: operations["registrarDocente"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Lista los periodos, del más reciente al más antiguo */
+    get: operations['listarPeriodos'];
+    put?: never;
+    /** Registra un periodo */
+    post: operations['registrarPeriodo'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/docentes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/cargas-horarias": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Busca cargas por docente y por periodo. Los filtros son opcionales */
-        get: operations["buscarCargasHorarias"];
-        put?: never;
-        /** Genera la carga de un docente en un periodo, o sustituye la que ya existe */
-        post: operations["generarCargaHoraria"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Lista los docentes por apellidos y nombres */
+    get: operations['listarDocentes'];
+    put?: never;
+    /** Registra un docente */
+    post: operations['registrarDocente'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cargas-horarias': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/umbrales": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Lista todos los umbrales */
-        get: operations["listarUmbrales"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Busca cargas por docente y por periodo. Los filtros son opcionales */
+    get: operations['buscarCargasHorarias'];
+    put?: never;
+    /** Genera la carga de un docente en un periodo, o sustituye la que ya existe */
+    post: operations['generarCargaHoraria'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/umbrales': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/umbrales/vigentes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Consulta los umbrales vigentes de un régimen en una fecha */
-        get: operations["obtenerUmbralesVigentes"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Lista todos los umbrales */
+    get: operations['listarUmbrales'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/umbrales/vigentes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/periodos/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Consulta un periodo */
-        get: operations["obtenerPeriodo"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Consulta los umbrales vigentes de un régimen en una fecha */
+    get: operations['obtenerUmbralesVigentes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/periodos/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    "/api/cargas-horarias/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Consulta una carga */
-        get: operations["obtenerCargaHoraria"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
+    /** Consulta un periodo */
+    get: operations['obtenerPeriodo'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/cargas-horarias/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
+    /** Consulta una carga */
+    get: operations['obtenerCargaHoraria'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        /**
-         * @example {
-         *       "identificacion": "1700000009",
-         *       "nombres": "Ana",
-         *       "apellidos": "Pérez",
-         *       "relacionLaboral": "TITULAR",
-         *       "dedicacion": "TIEMPO_COMPLETO"
-         *     }
-         */
-        DatosDocente: {
-            identificacion: string;
-            nombres: string;
-            apellidos: string;
-            /** @enum {string} */
-            relacionLaboral: "TITULAR" | "NO_TITULAR";
-            /** @enum {string} */
-            dedicacion: "TIEMPO_COMPLETO" | "MEDIO_TIEMPO" | "POR_HORAS";
-        };
-        ErrorDeCampo: {
-            campo: string;
-            mensaje: string;
-        };
-        /** @description Error de la API. Los mensajes están en español y listos para mostrar */
-        Problema: {
-            /** @example Datos no válidos */
-            title: string;
-            /**
-             * Format: int32
-             * @description Estado HTTP
-             * @example 400
-             */
-            status: number;
-            /** @example Revise los campos indicados */
-            detail: string;
-            /** @description Solo en los errores 400 de campos: un mensaje por campo no válido */
-            errores?: components["schemas"]["ErrorDeCampo"][];
-        };
-        /**
-         * @example {
-         *       "id": 1,
-         *       "identificacion": "1700000009",
-         *       "nombres": "Ana",
-         *       "apellidos": "Pérez",
-         *       "relacionLaboral": "TITULAR",
-         *       "dedicacion": "TIEMPO_COMPLETO"
-         *     }
-         */
-        RespuestaDocente: {
-            /** Format: int64 */
-            id: number;
-            identificacion: string;
-            nombres: string;
-            apellidos: string;
-            /** @enum {string} */
-            relacionLaboral: "TITULAR" | "NO_TITULAR";
-            /** @enum {string} */
-            dedicacion: "TIEMPO_COMPLETO" | "MEDIO_TIEMPO" | "POR_HORAS";
-        };
-        /**
-         * @example {
-         *       "codigo": "2026-2",
-         *       "nombre": "Octubre 2026 - Febrero 2027",
-         *       "fechaInicio": "2026-10-01",
-         *       "fechaFin": "2027-02-28"
-         *     }
-         */
-        DatosPeriodo: {
-            codigo: string;
-            nombre: string;
-            /** Format: date */
-            fechaInicio: string;
-            /** Format: date */
-            fechaFin: string;
-        };
-        /**
-         * @example {
-         *       "id": 1,
-         *       "codigo": "2026-2",
-         *       "nombre": "Octubre 2026 - Febrero 2027",
-         *       "fechaInicio": "2026-10-01",
-         *       "fechaFin": "2027-02-28"
-         *     }
-         */
-        RespuestaPeriodo: {
-            /** Format: int64 */
-            id: number;
-            codigo: string;
-            nombre: string;
-            /** Format: date */
-            fechaInicio: string;
-            /** Format: date */
-            fechaFin: string;
-        };
-        /**
-         * @example {
-         *       "docenteId": 1,
-         *       "periodoId": 1
-         *     }
-         */
-        PeticionCargaHoraria: {
-            /** Format: int64 */
-            docenteId: number;
-            /** Format: int64 */
-            periodoId: number;
-        };
-        HorasPorActividad: {
-            /** Format: int32 */
-            clase: number;
-            /** Format: int32 */
-            otrasDocencia: number;
-            /** Format: int32 */
-            investigacion: number;
-            /** Format: int32 */
-            vinculacion: number;
-            /** Format: int32 */
-            gestion: number;
-        };
-        ReglaIncumplida: {
-            regla: string;
-            mensaje: string;
-        };
-        /**
-         * @example {
-         *       "id": 1,
-         *       "docente": {
-         *         "id": 1,
-         *         "identificacion": "1700000009",
-         *         "nombres": "Ana",
-         *         "apellidos": "Pérez",
-         *         "relacionLaboral": "TITULAR",
-         *         "dedicacion": "TIEMPO_COMPLETO"
-         *       },
-         *       "periodo": {
-         *         "id": 1,
-         *         "codigo": "2026-2",
-         *         "nombre": "Octubre 2026 - Febrero 2027",
-         *         "fechaInicio": "2026-10-01",
-         *         "fechaFin": "2027-02-28"
-         *       },
-         *       "horas": {
-         *         "clase": 10,
-         *         "otrasDocencia": 10,
-         *         "investigacion": 19,
-         *         "vinculacion": 0,
-         *         "gestion": 0
-         *       },
-         *       "total": 39,
-         *       "valida": false,
-         *       "incumplimientos": [
-         *         {
-         *           "regla": "RN-03",
-         *           "mensaje": "Falta 1 hora para llegar a 40"
-         *         }
-         *       ],
-         *       "norma": "ESPE-CA-RES-2026-017",
-         *       "umbrales": {
-         *         "horasSemanales": 40,
-         *         "claseMinimo": 8,
-         *         "claseMinimoReducido": 3,
-         *         "claseMaximo": 20
-         *       },
-         *       "generadaEn": "2026-12-09T15:04:05Z"
-         *     }
-         */
-        RespuestaCargaHoraria: {
-            /** Format: int64 */
-            id: number;
-            docente: components["schemas"]["RespuestaDocente"];
-            periodo: components["schemas"]["RespuestaPeriodo"];
-            horas: components["schemas"]["HorasPorActividad"];
-            /** Format: int32 */
-            total: number;
-            valida: boolean;
-            incumplimientos: components["schemas"]["ReglaIncumplida"][];
-            norma: string;
-            umbrales: components["schemas"]["Umbrales"];
-            /** Format: date-time */
-            generadaEn: string;
-        };
-        Umbrales: {
-            /** Format: int32 */
-            horasSemanales: number;
-            /** Format: int32 */
-            claseMinimo: number;
-            /** Format: int32 */
-            claseMinimoReducido: number;
-            /** Format: int32 */
-            claseMaximo: number;
-        };
-        /**
-         * @example {
-         *       "relacionLaboral": "TITULAR",
-         *       "dedicacion": "TIEMPO_COMPLETO",
-         *       "vigenteDesde": "2026-01-01",
-         *       "vigenteHasta": "2026-12-31",
-         *       "norma": "ESPE-CA-RES-2026-017",
-         *       "umbrales": {
-         *         "horasSemanales": 40,
-         *         "claseMinimo": 8,
-         *         "claseMinimoReducido": 3,
-         *         "claseMaximo": 20
-         *       }
-         *     }
-         */
-        RespuestaUmbral: {
-            /** @enum {string} */
-            relacionLaboral: "TITULAR" | "NO_TITULAR";
-            /** @enum {string} */
-            dedicacion: "TIEMPO_COMPLETO" | "MEDIO_TIEMPO" | "POR_HORAS";
-            /** Format: date */
-            vigenteDesde: string;
-            /** Format: date */
-            vigenteHasta: string;
-            norma: string;
-            umbrales: components["schemas"]["Umbrales"];
-        };
+  schemas: {
+    /**
+     * @example {
+     *       "identificacion": "1700000009",
+     *       "nombres": "Ana",
+     *       "apellidos": "Pérez",
+     *       "relacionLaboral": "TITULAR",
+     *       "dedicacion": "TIEMPO_COMPLETO"
+     *     }
+     */
+    DatosDocente: {
+      identificacion: string;
+      nombres: string;
+      apellidos: string;
+      /** @enum {string} */
+      relacionLaboral: 'TITULAR' | 'NO_TITULAR';
+      /** @enum {string} */
+      dedicacion: 'TIEMPO_COMPLETO' | 'MEDIO_TIEMPO' | 'POR_HORAS';
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    ErrorDeCampo: {
+      campo: string;
+      mensaje: string;
+    };
+    /** @description Error de la API. Los mensajes están en español y listos para mostrar */
+    Problema: {
+      /** @example Datos no válidos */
+      title: string;
+      /**
+       * Format: int32
+       * @description Estado HTTP
+       * @example 400
+       */
+      status: number;
+      /** @example Revise los campos indicados */
+      detail: string;
+      /** @description Solo en los errores 400 de campos: un mensaje por campo no válido */
+      errores?: components['schemas']['ErrorDeCampo'][];
+    };
+    /**
+     * @example {
+     *       "id": 1,
+     *       "identificacion": "1700000009",
+     *       "nombres": "Ana",
+     *       "apellidos": "Pérez",
+     *       "relacionLaboral": "TITULAR",
+     *       "dedicacion": "TIEMPO_COMPLETO"
+     *     }
+     */
+    RespuestaDocente: {
+      /** Format: int64 */
+      id: number;
+      identificacion: string;
+      nombres: string;
+      apellidos: string;
+      /** @enum {string} */
+      relacionLaboral: 'TITULAR' | 'NO_TITULAR';
+      /** @enum {string} */
+      dedicacion: 'TIEMPO_COMPLETO' | 'MEDIO_TIEMPO' | 'POR_HORAS';
+    };
+    /**
+     * @example {
+     *       "codigo": "2026-2",
+     *       "nombre": "Octubre 2026 - Febrero 2027",
+     *       "fechaInicio": "2026-10-01",
+     *       "fechaFin": "2027-02-28"
+     *     }
+     */
+    DatosPeriodo: {
+      codigo: string;
+      nombre: string;
+      /** Format: date */
+      fechaInicio: string;
+      /** Format: date */
+      fechaFin: string;
+    };
+    /**
+     * @example {
+     *       "id": 1,
+     *       "codigo": "2026-2",
+     *       "nombre": "Octubre 2026 - Febrero 2027",
+     *       "fechaInicio": "2026-10-01",
+     *       "fechaFin": "2027-02-28"
+     *     }
+     */
+    RespuestaPeriodo: {
+      /** Format: int64 */
+      id: number;
+      codigo: string;
+      nombre: string;
+      /** Format: date */
+      fechaInicio: string;
+      /** Format: date */
+      fechaFin: string;
+    };
+    /**
+     * @example {
+     *       "docenteId": 1,
+     *       "periodoId": 1
+     *     }
+     */
+    PeticionCargaHoraria: {
+      /** Format: int64 */
+      docenteId: number;
+      /** Format: int64 */
+      periodoId: number;
+    };
+    HorasPorActividad: {
+      /** Format: int32 */
+      clase: number;
+      /** Format: int32 */
+      otrasDocencia: number;
+      /** Format: int32 */
+      investigacion: number;
+      /** Format: int32 */
+      vinculacion: number;
+      /** Format: int32 */
+      gestion: number;
+    };
+    ReglaIncumplida: {
+      regla: string;
+      mensaje: string;
+    };
+    /**
+     * @example {
+     *       "id": 1,
+     *       "docente": {
+     *         "id": 1,
+     *         "identificacion": "1700000009",
+     *         "nombres": "Ana",
+     *         "apellidos": "Pérez",
+     *         "relacionLaboral": "TITULAR",
+     *         "dedicacion": "TIEMPO_COMPLETO"
+     *       },
+     *       "periodo": {
+     *         "id": 1,
+     *         "codigo": "2026-2",
+     *         "nombre": "Octubre 2026 - Febrero 2027",
+     *         "fechaInicio": "2026-10-01",
+     *         "fechaFin": "2027-02-28"
+     *       },
+     *       "horas": {
+     *         "clase": 10,
+     *         "otrasDocencia": 10,
+     *         "investigacion": 19,
+     *         "vinculacion": 0,
+     *         "gestion": 0
+     *       },
+     *       "total": 39,
+     *       "valida": false,
+     *       "incumplimientos": [
+     *         {
+     *           "regla": "RN-03",
+     *           "mensaje": "Falta 1 hora para llegar a 40"
+     *         }
+     *       ],
+     *       "norma": "ESPE-CA-RES-2026-017",
+     *       "umbrales": {
+     *         "horasSemanales": 40,
+     *         "claseMinimo": 8,
+     *         "claseMinimoReducido": 3,
+     *         "claseMaximo": 20
+     *       },
+     *       "generadaEn": "2026-12-09T15:04:05Z"
+     *     }
+     */
+    RespuestaCargaHoraria: {
+      /** Format: int64 */
+      id: number;
+      docente: components['schemas']['RespuestaDocente'];
+      periodo: components['schemas']['RespuestaPeriodo'];
+      horas: components['schemas']['HorasPorActividad'];
+      /** Format: int32 */
+      total: number;
+      valida: boolean;
+      incumplimientos: components['schemas']['ReglaIncumplida'][];
+      norma: string;
+      umbrales: components['schemas']['Umbrales'];
+      /** Format: date-time */
+      generadaEn: string;
+    };
+    Umbrales: {
+      /** Format: int32 */
+      horasSemanales: number;
+      /** Format: int32 */
+      claseMinimo: number;
+      /** Format: int32 */
+      claseMinimoReducido: number;
+      /** Format: int32 */
+      claseMaximo: number;
+    };
+    /**
+     * @example {
+     *       "relacionLaboral": "TITULAR",
+     *       "dedicacion": "TIEMPO_COMPLETO",
+     *       "vigenteDesde": "2026-01-01",
+     *       "vigenteHasta": "2026-12-31",
+     *       "norma": "ESPE-CA-RES-2026-017",
+     *       "umbrales": {
+     *         "horasSemanales": 40,
+     *         "claseMinimo": 8,
+     *         "claseMinimoReducido": 3,
+     *         "claseMaximo": 20
+     *       }
+     *     }
+     */
+    RespuestaUmbral: {
+      /** @enum {string} */
+      relacionLaboral: 'TITULAR' | 'NO_TITULAR';
+      /** @enum {string} */
+      dedicacion: 'TIEMPO_COMPLETO' | 'MEDIO_TIEMPO' | 'POR_HORAS';
+      /** Format: date */
+      vigenteDesde: string;
+      /** Format: date */
+      vigenteHasta: string;
+      norma: string;
+      umbrales: components['schemas']['Umbrales'];
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    obtenerDocente: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaDocente"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-        };
+  obtenerDocente: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
     };
-    actualizarDocente: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DatosDocente"];
-            };
+        content: {
+          '*/*': components['schemas']['RespuestaDocente'];
         };
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaDocente"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description Contradice datos ya guardados */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Conflicto",
-                     *       "status": 409,
-                     *       "detail": "Ya existe un docente con la identificación 1700000001"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
         };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
     };
-    listarPeriodos: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaPeriodo"][];
-                };
-            };
-        };
+  };
+  actualizarDocente: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
     };
-    registrarPeriodo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DatosPeriodo"];
-            };
-        };
-        responses: {
-            /** @description Registrado */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaPeriodo"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description Contradice datos ya guardados */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Conflicto",
-                     *       "status": 409,
-                     *       "detail": "Ya existe un docente con la identificación 1700000001"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-        };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DatosDocente'];
+      };
     };
-    listarDocentes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaDocente"][];
-                };
-            };
+        content: {
+          '*/*': components['schemas']['RespuestaDocente'];
         };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description Contradice datos ya guardados */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Conflicto",
+           *       "status": 409,
+           *       "detail": "Ya existe un docente con la identificación 1700000001"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
     };
-    registrarDocente: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DatosDocente"];
-            };
-        };
-        responses: {
-            /** @description Registrado */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaDocente"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description Contradice datos ya guardados */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Conflicto",
-                     *       "status": 409,
-                     *       "detail": "Ya existe un docente con la identificación 1700000001"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-        };
+  };
+  listarPeriodos: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    buscarCargasHorarias: {
-        parameters: {
-            query?: {
-                docenteId?: number;
-                periodoId?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaCargaHoraria"][];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
+        content: {
+          '*/*': components['schemas']['RespuestaPeriodo'][];
         };
+      };
     };
-    generarCargaHoraria: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PeticionCargaHoraria"];
-            };
-        };
-        responses: {
-            /** @description Sustituye a la carga anterior */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaCargaHoraria"];
-                };
-            };
-            /** @description Carga nueva. Puede no ser válida: vea `valida` e `incumplimientos` */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaCargaHoraria"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No se puede completar con los datos actuales */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No se puede completar",
-                     *       "status": 422,
-                     *       "detail": "Solo se admiten docentes titulares a tiempo completo"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-        };
+  };
+  registrarPeriodo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    listarUmbrales: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaUmbral"][];
-                };
-            };
-        };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DatosPeriodo'];
+      };
     };
-    obtenerUmbralesVigentes: {
-        parameters: {
-            query: {
-                relacionLaboral: "TITULAR" | "NO_TITULAR";
-                dedicacion: "TIEMPO_COMPLETO" | "MEDIO_TIEMPO" | "POR_HORAS";
-                fecha: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
+    responses: {
+      /** @description Registrado */
+      201: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaUmbral"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
+        content: {
+          '*/*': components['schemas']['RespuestaPeriodo'];
         };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description Contradice datos ya guardados */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Conflicto",
+           *       "status": 409,
+           *       "detail": "Ya existe un docente con la identificación 1700000001"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
     };
-    obtenerPeriodo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaPeriodo"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-        };
+  };
+  listarDocentes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
     };
-    obtenerCargaHoraria: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
         };
-        requestBody?: never;
-        responses: {
-            /** @description Correcto */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RespuestaCargaHoraria"];
-                };
-            };
-            /** @description Faltan datos o no son válidos */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "Datos no válidos",
-                     *       "status": 400,
-                     *       "detail": "Revise los campos indicados",
-                     *       "errores": [
-                     *         {
-                     *           "campo": "nombres",
-                     *           "mensaje": "es obligatorio"
-                     *         }
-                     *       ]
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
-            /** @description No existe */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "title": "No encontrado",
-                     *       "status": 404,
-                     *       "detail": "No existe el docente 99"
-                     *     }
-                     */
-                    "application/problem+json": components["schemas"]["Problema"];
-                };
-            };
+        content: {
+          '*/*': components['schemas']['RespuestaDocente'][];
         };
+      };
     };
+  };
+  registrarDocente: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DatosDocente'];
+      };
+    };
+    responses: {
+      /** @description Registrado */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaDocente'];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description Contradice datos ya guardados */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Conflicto",
+           *       "status": 409,
+           *       "detail": "Ya existe un docente con la identificación 1700000001"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
+  buscarCargasHorarias: {
+    parameters: {
+      query?: {
+        docenteId?: number;
+        periodoId?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaCargaHoraria'][];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
+  generarCargaHoraria: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PeticionCargaHoraria'];
+      };
+    };
+    responses: {
+      /** @description Sustituye a la carga anterior */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaCargaHoraria'];
+        };
+      };
+      /** @description Carga nueva. Puede no ser válida: vea `valida` e `incumplimientos` */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaCargaHoraria'];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No se puede completar con los datos actuales */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No se puede completar",
+           *       "status": 422,
+           *       "detail": "Solo se admiten docentes titulares a tiempo completo"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
+  listarUmbrales: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaUmbral'][];
+        };
+      };
+    };
+  };
+  obtenerUmbralesVigentes: {
+    parameters: {
+      query: {
+        relacionLaboral: 'TITULAR' | 'NO_TITULAR';
+        dedicacion: 'TIEMPO_COMPLETO' | 'MEDIO_TIEMPO' | 'POR_HORAS';
+        fecha: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaUmbral'];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
+  obtenerPeriodo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaPeriodo'];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
+  obtenerCargaHoraria: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Correcto */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['RespuestaCargaHoraria'];
+        };
+      };
+      /** @description Faltan datos o no son válidos */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "Datos no válidos",
+           *       "status": 400,
+           *       "detail": "Revise los campos indicados",
+           *       "errores": [
+           *         {
+           *           "campo": "nombres",
+           *           "mensaje": "es obligatorio"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+      /** @description No existe */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "title": "No encontrado",
+           *       "status": 404,
+           *       "detail": "No existe el docente 99"
+           *     }
+           */
+          'application/problem+json': components['schemas']['Problema'];
+        };
+      };
+    };
+  };
 }
