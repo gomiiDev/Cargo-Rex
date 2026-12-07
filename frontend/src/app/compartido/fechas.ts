@@ -1,5 +1,5 @@
 import { formatDate } from '@angular/common';
-import { Injectable, Provider } from '@angular/core';
+import { InjectionToken, Injectable, Provider } from '@angular/core';
 import { DateAdapter, MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { NativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerIntl } from '@angular/material/datepicker';
@@ -20,6 +20,19 @@ export function aTextoFecha(fecha: Date): string {
   const mes = String(fecha.getMonth() + 1).padStart(2, '0');
   const dia = String(fecha.getDate()).padStart(2, '0');
   return `${fecha.getFullYear()}-${mes}-${dia}`;
+}
+
+/** Fecha de hoy en el navegador. Las pruebas la sustituyen para fijar el día. */
+export const HOY = new InjectionToken<() => Date>('HOY', { factory: () => () => new Date() });
+
+/** Hoy como texto AAAA-MM-DD, con el año, mes y día locales. */
+export function hoyEnTexto(hoy: () => Date = () => new Date()): string {
+  return aTextoFecha(hoy());
+}
+
+/** La fecha AAAA-MM-DD está entre `desde` y `hasta`, ambas incluidas. Compara los textos. */
+export function vigenteEn(fecha: string, desde: string, hasta: string): boolean {
+  return desde <= fecha && fecha <= hasta;
 }
 
 /** Fecha AAAA-MM-DD en el formato de Ecuador: 01/10/2026. */
