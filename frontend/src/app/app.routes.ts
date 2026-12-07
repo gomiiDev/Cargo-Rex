@@ -1,9 +1,13 @@
 import { Routes } from '@angular/router';
-import { rutaPendiente } from './compartido/pagina-pendiente';
 
 /** Rutas de specs/007-base-angular/contracts/rutas.md. Cada sección se carga de forma diferida. */
 export const routes: Routes = [
-  { ...rutaPendiente('', 'Generar carga'), pathMatch: 'full' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'Generar carga · Cargo-Rex',
+    loadComponent: () => import('./cargas/generar-carga').then((m) => m.GenerarCarga),
+  },
   { path: 'cargas', loadChildren: () => import('./cargas/cargas.routes') },
   { path: 'docentes', loadChildren: () => import('./docentes/docentes.routes') },
   { path: 'periodos', loadChildren: () => import('./periodos/periodos.routes') },
