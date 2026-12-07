@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
-import { rutaPendiente } from '../compartido/pagina-pendiente';
 
-export default [rutaPendiente('', 'Umbrales')] satisfies Routes;
+export default [
+  {
+    path: '',
+    title: 'Umbrales · Cargo-Rex',
+    loadComponent: () => import('./lista-umbrales').then((m) => m.ListaUmbrales),
+  },
+] satisfies Routes;
