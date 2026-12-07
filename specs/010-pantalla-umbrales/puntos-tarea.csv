@@ -1,0 +1,9 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,si,no,,Phase 1: Foundational,Probar `hoyEnTexto` y `vigenteEn` en compartido/fechas.spec.ts,prueba,baja,1,agente,plan,no
+T002,si,no,,Phase 1: Foundational,"Crear el token `HOY`, `hoyEnTexto` y `vigenteEn` en compartido/fechas.ts",logica,baja,3,agente,plan,no
+T003,si,no,,Phase 1: Foundational,Crear el servicio de la API en umbrales/umbrales-api.ts con `RespuestaUmbral`,integracion,baja,4,agente,plan,no
+T004,si,no,US1,Phase 2: User Story 1 - Consultar los umbrales de cada régimen (P1) 🎯 MVP,"Probar la tabla, las etiquetas, las fechas, el estado vacío y el error sin conexión en umbrales/lista-umbrales.spec.ts",prueba,media,2,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Consultar los umbrales de cada régimen (P1) 🎯 MVP,Crear la tabla en umbrales/lista-umbrales.ts y su ruta en umbrales/umbrales.routes.ts,interfaz,media,5,agente,plan,no
+T006,si,no,US2,Phase 3: User Story 2 - Distinguir los umbrales vigentes hoy (P1),"Probar la marca con hoy dentro, en el último día y fuera de la vigencia en umbrales/lista-umbrales.spec.ts",prueba,baja,1,agente,plan,no
+T007,si,no,US2,Phase 3: User Story 2 - Distinguir los umbrales vigentes hoy (P1),Marcar «Vigente hoy» en umbrales/lista-umbrales.ts con el token `HOY`,interfaz,baja,3,agente,plan,no
+T008,si,no,,Phase 4: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/010-pantalla-umbrales/quickstart.md",prueba,baja,1,agente,plan,no
