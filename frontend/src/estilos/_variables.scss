@@ -10,6 +10,13 @@ $no-valida: #ffb4ab; // carga no válida (11,1)
 $no-generada: #d6d6d6; // carga que no se pudo generar (13,0)
 $error: #b3261e; // mensajes de error sobre blanco (6,5)
 
+// Actividades de la barra de horas. Cada casilla lleva además su letra.
+$clase: #9fd3ff; // clase (11,9)
+$otras-docencia: #d9eeff; // otra docencia (15,8)
+$investigacion: #dcc6ff; // investigación (12,2)
+$vinculacion: #ffcfa3; // vinculación (13,2)
+$gestion: #ffc4de; // gestión (12,8)
+
 $fuente: 'Space Grotesk Variable', sans-serif;
 
 // Propiedades CSS que usan los componentes. Se publican en la raíz desde styles.scss.
@@ -22,6 +29,11 @@ $fuente: 'Space Grotesk Variable', sans-serif;
   --no-valida: #{$no-valida};
   --no-generada: #{$no-generada};
   --error: #{$error};
+  --clase: #{$clase};
+  --otras-docencia: #{$otras-docencia};
+  --investigacion: #{$investigacion};
+  --vinculacion: #{$vinculacion};
+  --gestion: #{$gestion};
   --borde: 2px solid var(--tinta);
   --linea: 1px solid var(--tinta);
   --sombra: 5px 5px 0 var(--tinta);

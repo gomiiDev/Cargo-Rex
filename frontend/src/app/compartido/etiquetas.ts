@@ -22,3 +22,14 @@ export function opciones<T extends string>(etiquetas: Readonly<Record<T, string>
     etiqueta,
   }));
 }
+
+export type Actividad = keyof components['schemas']['HorasPorActividad'];
+
+/** Actividades de una carga, en el orden en que se muestran. La letra distingue las casillas sin color. */
+export const ACTIVIDADES: readonly { clave: Actividad; etiqueta: string; letra: string }[] = [
+  { clave: 'clase', etiqueta: 'Clase', letra: 'C' },
+  { clave: 'otrasDocencia', etiqueta: 'Otra docencia', letra: 'O' },
+  { clave: 'investigacion', etiqueta: 'Investigación', letra: 'I' },
+  { clave: 'vinculacion', etiqueta: 'Vinculación', letra: 'V' },
+  { clave: 'gestion', etiqueta: 'Gestión', letra: 'G' },
+];
