@@ -46,8 +46,11 @@ html {
       outlined-outline-width: 2px,
     )
   );
+  // Con la forma sin unidad (corner-extra-small: 0), Material calcula «0 + 4px», que no es válido, y los
+  // campos pierden el relleno izquierdo. Con 0px el cálculo funciona.
   @include mat.form-field-overrides(
     (
+      outlined-container-shape: 0px,
       outlined-outline-color: var(--tinta),
       outlined-hover-outline-color: var(--tinta),
       outlined-focus-outline-color: var(--tinta),
