@@ -179,6 +179,7 @@ El responsable del proyecto no ha decidido estos puntos. El sistema se construye
 | **S-02** | Si el total no es 40, la carga se guarda como no válida y se informa la diferencia. El sistema no ajusta horas | P-07 |
 | **S-03** | Solo se controla el total semanal; no se reparten las horas por día | P-08 |
 | **S-04** | Si falta el dato de una actividad, la carga no se genera y se indica cuál falta. No se supone que sea 0 | P-09 |
+| **S-05** | A un periodo se le aplican los umbrales vigentes en su fecha de inicio. La tabla de 2026 vale del 1 de enero al 31 de diciembre de 2026 | P-10 |
 
 ### Preguntas pendientes
 
@@ -188,9 +189,11 @@ El responsable del proyecto no ha decidido estos puntos. El sistema se construye
 | **P-07** | Si el total no llega a 40 o lo supera, ¿quién lo ajusta y qué horas puede cambiar? | RN-03 | S-02 |
 | **P-08** | ¿El sistema reparte las horas por día (8 diarias) o solo controla el total semanal? | RN-01 | S-03 |
 | **P-09** | ¿Qué ocurre si un sistema externo no responde o no tiene datos del docente? No tener datos no es lo mismo que tener 0 horas | RN-05 | S-04 |
+| **P-10** | Si un periodo empieza en un año y termina en otro, ¿qué tabla de umbrales se aplica? | RN-08 | S-05 |
 
 ## 8. Historial
 
 | Fecha | Cambio |
 |---|---|
 | 2026-12-09 | Primera versión, con las decisiones D-01 a D-05 y los supuestos S-01 a S-04 |
+| 2026-12-09 | Se añaden la pregunta P-10 y el supuesto S-05, surgidos al programar los umbrales |
