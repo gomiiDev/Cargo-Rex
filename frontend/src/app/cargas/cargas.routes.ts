@@ -1,7 +1,14 @@
 import { Routes } from '@angular/router';
-import { rutaPendiente } from '../compartido/pagina-pendiente';
 
 export default [
-  rutaPendiente('', 'Cargas guardadas'),
-  rutaPendiente(':id', 'Detalle de la carga'),
+  {
+    path: '',
+    title: 'Cargas guardadas · Cargo-Rex',
+    loadComponent: () => import('./lista-cargas').then((m) => m.ListaCargas),
+  },
+  {
+    path: ':id',
+    title: 'Detalle de la carga · Cargo-Rex',
+    loadComponent: () => import('./detalle-carga').then((m) => m.DetalleCarga),
+  },
 ] satisfies Routes;
