@@ -1,0 +1,9 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,no,no,,Phase 1: Foundational,Añadir `buscar(filtros)` y `obtener(id)` en cargas/cargas-api.ts,integracion,baja,4,agente,plan,no
+T002,no,no,US1,Phase 2: User Story 1 - Ver las cargas guardadas (P1) 🎯 MVP,"Probar la tabla, el estado como texto, el estado vacío y el error sin conexión en cargas/lista-cargas.spec.ts",prueba,media,2,agente,plan,no
+T003,no,no,US1,Phase 2: User Story 1 - Ver las cargas guardadas (P1) 🎯 MVP,Crear la lista en cargas/lista-cargas.ts y su ruta en cargas/cargas.routes.ts,interfaz,media,5,agente,plan,no
+T004,no,no,US2,Phase 3: User Story 2 - Filtrar por docente y por periodo (P1),"Probar los filtros leídos de la dirección, la navegación al elegir y «Quitar los filtros» en cargas/lista-cargas.spec.ts",prueba,media,2,agente,plan,no
+T005,no,no,US2,Phase 3: User Story 2 - Filtrar por docente y por periodo (P1),Añadir los filtros en cargas/lista-cargas.ts,interfaz,media,5,agente,plan,no
+T006,no,no,US3,Phase 4: User Story 3 - Abrir el detalle y volver (P1),"Probar el detalle, el enlace de vuelta con los filtros y el 404 en cargas/detalle-carga.spec.ts",prueba,media,2,agente,plan,no
+T007,no,no,US3,Phase 4: User Story 3 - Abrir el detalle y volver (P1),"Crear el detalle en cargas/detalle-carga.ts, su ruta `:id` y eliminar compartido/pagina-pendiente.ts",interfaz,media,5,agente,plan,no
+T008,no,no,,Phase 5: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/012-cargas-guardadas/quickstart.md",prueba,baja,1,agente,plan,no
