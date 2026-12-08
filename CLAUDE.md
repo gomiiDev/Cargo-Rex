@@ -18,7 +18,7 @@ Lee [docs/reglas-negocio.md](docs/reglas-negocio.md) antes de especificar, plani
 
 No escribas código de producto sin una especificación aprobada. Cada funcionalidad sigue este orden:
 
-1. `/speckit-constitution`: una sola vez, al principio. `.specify/memory/constitution.md` es todavía la plantilla.
+1. `/speckit-constitution`: ya hecha (`.specify/memory/constitution.md`). Úsala solo para enmendarla, con permiso del usuario.
 2. `/speckit-specify <descripción>`: crea la rama `NNN-nombre` y `specs/NNN-nombre/spec.md`.
 3. `/speckit-clarify`: resuelve las dudas. Úsalo siempre que la funcionalidad dependa de una pregunta pendiente.
 4. `/speckit-plan`

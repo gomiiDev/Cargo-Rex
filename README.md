@@ -4,7 +4,9 @@ Cargo-Rex automatiza la asignación de la carga horaria semanal del personal doc
 
 ## Estado
 
-El proyecto está en su fase inicial. El backend arranca y se conecta a la base de datos, pero todavía no tiene funcionalidad. El frontend está pendiente de generar.
+El backend de la primera versión está completo: registra docentes y periodos, reúne las horas de cada actividad, las valida con los umbrales vigentes y guarda el resultado. Las horas de los sistemas externos son simuladas. El frontend está pendiente de generar.
+
+La API no tiene inicio de sesión ni permisos. No la publique fuera de su equipo sin añadirlos.
 
 | | Alcance |
 |---|---|
@@ -19,6 +21,7 @@ Las reglas, los casos de prueba y las preguntas pendientes están en [docs/regla
 ├── backend/            API en Spring Boot
 │   └── src/main/java/ec/edu/espe/cargorex/
 │       ├── docente/        docente, relación laboral y dedicación
+│       ├── periodo/        periodos académicos
 │       ├── cargahoraria/   carga semanal y sus validaciones
 │       ├── parametros/     umbrales por régimen y vigencia
 │       ├── integracion/    conexión con los sistemas externos
@@ -26,7 +29,7 @@ Las reglas, los casos de prueba y las preguntas pendientes están en [docs/regla
 ├── frontend/           aplicación Angular (pendiente)
 ├── docs/               reglas de negocio
 ├── metricas/           registro de esfuerzo del proyecto
-├── specs/              especificaciones (se crea con /speckit-specify)
+├── specs/              especificación, plan y tareas de cada funcionalidad
 ├── .specify/           Spec Kit y sus extensiones
 ├── .claude/            comandos y hooks de Claude Code
 ├── CLAUDE.md           instrucciones para Claude Code
@@ -71,6 +74,10 @@ No hace falta instalar Maven: `./mvnw` lo descarga.
    ```bash
    curl localhost:8080/actuator/health
    ```
+
+### Primera carga horaria
+
+Los datos simulados corresponden al periodo `2026-2` y a los docentes `1700000001` a `1700000011`. Los diez primeros reproducen los casos de referencia C-01 a C-10. Siga los pasos de [este ejemplo](specs/005-generar-carga-horaria/quickstart.md) para generar una carga.
 
 ### Documentación de la API
 
