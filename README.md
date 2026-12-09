@@ -4,9 +4,12 @@ Cargo-Rex automatiza la asignación de la carga horaria semanal del personal doc
 
 ## Estado
 
-El backend de la primera versión está completo: registra docentes y periodos, reúne las horas de cada actividad, las valida con los umbrales vigentes y guarda el resultado. Las horas de los sistemas externos son simuladas. El frontend está pendiente de generar.
+La primera versión está completa:
 
-La API no tiene inicio de sesión ni permisos. No la publique fuera de su equipo sin añadirlos.
+- **Backend**: registra docentes y periodos, reúne las horas de cada actividad, las valida con los umbrales vigentes y guarda el resultado. Las horas de los sistemas externos son simuladas.
+- **Frontend**: aplicación Angular para ordenador. Permite registrar docentes y periodos, consultar los umbrales, generar la carga de un docente con una sola acción y consultar las cargas guardadas. Muestra lo que responde la API y no repite ninguna regla.
+
+Ni la API ni la aplicación tienen inicio de sesión ni permisos. No las publique fuera de su equipo sin añadirlos.
 
 | | Alcance |
 |---|---|
@@ -26,8 +29,16 @@ Las reglas, los casos de prueba y las preguntas pendientes están en [docs/regla
 │       ├── parametros/     umbrales por régimen y vigencia
 │       ├── integracion/    conexión con los sistemas externos
 │       └── compartido/     errores y configuración
-├── frontend/           aplicación Angular (pendiente)
-├── docs/               reglas de negocio
+├── frontend/           aplicación Angular
+│   ├── src/app/
+│   │   ├── cargas/         generar la carga (pantalla de inicio) y cargas guardadas
+│   │   ├── docentes/       lista, registro y corrección
+│   │   ├── periodos/       lista y registro
+│   │   ├── umbrales/       consulta
+│   │   ├── compartido/     errores, etiquetas y fechas
+│   │   └── api/tipos.ts    generado desde el contrato OpenAPI
+│   └── e2e/            pruebas de extremo a extremo con Playwright
+├── docs/               reglas de negocio, planes y traspasos
 ├── metricas/           registro de esfuerzo del proyecto
 ├── specs/              especificación, plan y tareas de cada funcionalidad
 ├── .specify/           Spec Kit y sus extensiones
@@ -43,7 +54,7 @@ Las reglas, los casos de prueba y las preguntas pendientes están en [docs/regla
 | JDK | 25 | Backend. Un JRE no basta: hace falta `javac` |
 | Docker | Con Compose | Base de datos y pruebas |
 | PowerShell (`pwsh`) | 7 | Extensión de métricas |
-| Node.js | 24 | Hooks de métricas y frontend |
+| Node.js | 24.15 o posterior, con npm 11 | Frontend y hooks de métricas |
 | Git | | Ramas y métricas |
 
 No hace falta instalar Maven: `./mvnw` lo descarga.
@@ -75,9 +86,28 @@ No hace falta instalar Maven: `./mvnw` lo descarga.
    curl localhost:8080/actuator/health
    ```
 
+5. En otra terminal, arranque el frontend:
+
+   ```bash
+   cd frontend
+   npm ci
+   npm start
+   ```
+
+6. Abra <http://localhost:4200>. Las peticiones a `/api` llegan al backend del puerto 8080 a través del proxy de Angular.
+
 ### Primera carga horaria
 
-Los datos simulados corresponden al periodo `2026-2` y a los docentes `1700000001` a `1700000011`. Los diez primeros reproducen los casos de referencia C-01 a C-10. Siga los pasos de [este ejemplo](specs/005-generar-carga-horaria/quickstart.md) para generar una carga.
+Los datos simulados corresponden al periodo `2026-2` y a los docentes `1700000001` a `1700000011`. Los diez primeros reproducen los casos de referencia C-01 a C-10.
+
+La base empieza vacía. En la aplicación:
+
+1. En **Docentes**, registre por ejemplo `1700000004` (válida), `1700000009` (no válida) y `1700000011` (no se puede generar), titulares a tiempo completo.
+2. En **Periodos**, registre `2026-2`, del 01/10/2026 al 28/02/2027.
+3. En **Generar carga**, elija un docente y el periodo y pulse «Generar carga».
+4. En **Cargas**, consulte y filtre las cargas guardadas.
+
+Para hacerlo con la API directamente, siga [este ejemplo](specs/005-generar-carga-horaria/quickstart.md).
 
 ### Documentación de la API
 
@@ -85,7 +115,14 @@ Con el backend arrancado, la API se puede consultar y probar en <http://localhos
 
 ### Pruebas y configuración
 
-Para ejecutar las pruebas, use `./mvnw verify` desde `backend/`. Crean su propia base de datos temporal.
+| Qué | Dónde | Comando |
+|---|---|---|
+| Backend | `backend/` | `./mvnw verify`. Crea su propia base de datos temporal |
+| Frontend, pruebas unitarias | `frontend/` | `npm test` |
+| Frontend, compilación | `frontend/` | `npm run build` |
+| De extremo a extremo y accesibilidad | `frontend/` | `npm run e2e` |
+
+`npm run e2e` recorre la aplicación con Playwright contra el backend real y revisa cada pantalla con axe (WCAG 2.1 AA). Necesita la base de datos en marcha (`docker compose up -d`) y los puertos 8081 y 4300 libres. Arranca por su cuenta el backend con la base `cargorex_e2e`, que vacía en cada ejecución, y la aplicación con un proxy hacia ese puerto. Nunca usa la base `cargorex`. La primera vez, instale el navegador de Playwright con `npx playwright install chromium`; para usar el Edge instalado, ejecute las pruebas con la variable `NAVEGADOR=msedge`.
 
 Los datos de conexión predeterminados sirven para desarrollo local. Para cambiarlos, copie `.env.example` como `.env`.
 
@@ -94,7 +131,7 @@ Los datos de conexión predeterminados sirven para desarrollo local. Para cambia
 El proyecto usa [Spec Kit](https://github.com/github/spec-kit): primero se especifica y después se programa. Los comandos se escriben en el chat de Claude Code, abierto en la raíz del proyecto:
 
 ```
-/speckit-constitution                    una vez, al empezar
+/speckit-constitution                    solo para enmendar la constitución
 /speckit-specify <qué se necesita>       crea la rama y la especificación
 /speckit-clarify                         resuelve dudas
 /speckit-plan  →  /speckit-tasks  →  /speckit-analyze  →  /speckit-implement
