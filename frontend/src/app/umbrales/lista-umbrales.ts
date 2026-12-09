@@ -21,55 +21,57 @@ import { Umbral, UmbralesApi } from './umbrales-api';
           <p>No hay umbrales registrados. Se añaden con migraciones de la base de datos.</p>
         </div>
       } @else {
-        <table mat-table [dataSource]="umbrales" aria-label="Umbrales de cada régimen">
-          <ng-container matColumnDef="relacionLaboral">
-            <th mat-header-cell *matHeaderCellDef>Relación laboral</th>
-            <td mat-cell *matCellDef="let umbral">{{ relacion(umbral) }}</td>
-          </ng-container>
-          <ng-container matColumnDef="dedicacion">
-            <th mat-header-cell *matHeaderCellDef>Dedicación</th>
-            <td mat-cell *matCellDef="let umbral">{{ dedicacion(umbral) }}</td>
-          </ng-container>
-          <ng-container matColumnDef="vigencia">
-            <th mat-header-cell *matHeaderCellDef>Vigencia</th>
-            <td mat-cell *matCellDef="let umbral">
-              <span class="horas sin-corte">{{ vigencia(umbral) }}</span>
-              @if (vigenteHoy(umbral)) {
-                &ngsp;<span class="vigente">Vigente hoy</span>
-              }
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="norma">
-            <th mat-header-cell *matHeaderCellDef>Norma</th>
-            <td mat-cell *matCellDef="let umbral" class="sin-corte">{{ umbral.norma }}</td>
-          </ng-container>
-          <ng-container matColumnDef="horasSemanales">
-            <th mat-header-cell *matHeaderCellDef class="cifra">Horas semanales</th>
-            <td mat-cell *matCellDef="let umbral" class="cifra horas">
-              {{ umbral.umbrales.horasSemanales }}
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="claseMinimo">
-            <th mat-header-cell *matHeaderCellDef class="cifra">Clase mínima</th>
-            <td mat-cell *matCellDef="let umbral" class="cifra horas">
-              {{ umbral.umbrales.claseMinimo }}
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="claseMinimoReducido">
-            <th mat-header-cell *matHeaderCellDef class="cifra">Clase mínima reducida</th>
-            <td mat-cell *matCellDef="let umbral" class="cifra horas">
-              {{ umbral.umbrales.claseMinimoReducido }}
-            </td>
-          </ng-container>
-          <ng-container matColumnDef="claseMaximo">
-            <th mat-header-cell *matHeaderCellDef class="cifra">Clase máxima</th>
-            <td mat-cell *matCellDef="let umbral" class="cifra horas">
-              {{ umbral.umbrales.claseMaximo }}
-            </td>
-          </ng-container>
-          <tr mat-header-row *matHeaderRowDef="columnas"></tr>
-          <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
-        </table>
+        <div class="desplazable" role="region" aria-label="Umbrales de cada régimen" tabindex="0">
+          <table mat-table [dataSource]="umbrales" aria-label="Umbrales de cada régimen">
+            <ng-container matColumnDef="relacionLaboral">
+              <th mat-header-cell *matHeaderCellDef>Relación laboral</th>
+              <td mat-cell *matCellDef="let umbral">{{ relacion(umbral) }}</td>
+            </ng-container>
+            <ng-container matColumnDef="dedicacion">
+              <th mat-header-cell *matHeaderCellDef>Dedicación</th>
+              <td mat-cell *matCellDef="let umbral">{{ dedicacion(umbral) }}</td>
+            </ng-container>
+            <ng-container matColumnDef="vigencia">
+              <th mat-header-cell *matHeaderCellDef>Vigencia</th>
+              <td mat-cell *matCellDef="let umbral">
+                <span class="horas sin-corte">{{ vigencia(umbral) }}</span>
+                @if (vigenteHoy(umbral)) {
+                  &ngsp;<span class="vigente">Vigente hoy</span>
+                }
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="norma">
+              <th mat-header-cell *matHeaderCellDef>Norma</th>
+              <td mat-cell *matCellDef="let umbral" class="sin-corte">{{ umbral.norma }}</td>
+            </ng-container>
+            <ng-container matColumnDef="horasSemanales">
+              <th mat-header-cell *matHeaderCellDef class="cifra">Horas semanales</th>
+              <td mat-cell *matCellDef="let umbral" class="cifra horas">
+                {{ umbral.umbrales.horasSemanales }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="claseMinimo">
+              <th mat-header-cell *matHeaderCellDef class="cifra">Clase mínima</th>
+              <td mat-cell *matCellDef="let umbral" class="cifra horas">
+                {{ umbral.umbrales.claseMinimo }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="claseMinimoReducido">
+              <th mat-header-cell *matHeaderCellDef class="cifra">Clase mínima reducida</th>
+              <td mat-cell *matCellDef="let umbral" class="cifra horas">
+                {{ umbral.umbrales.claseMinimoReducido }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="claseMaximo">
+              <th mat-header-cell *matHeaderCellDef class="cifra">Clase máxima</th>
+              <td mat-cell *matCellDef="let umbral" class="cifra horas">
+                {{ umbral.umbrales.claseMaximo }}
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+            <tr mat-row *matRowDef="let fila; columns: columnas"></tr>
+          </table>
+        </div>
         <p class="nota">Horas por semana. Los umbrales no se editan desde esta pantalla.</p>
       }
     } @else {
@@ -92,9 +94,13 @@ import { Umbral, UmbralesApi } from './umbrales-api';
       }
     }
 
+    .desplazable {
+      overflow-x: auto;
+      border: var(--borde);
+    }
+
     table {
       width: 100%;
-      border: var(--borde);
     }
 
     th,

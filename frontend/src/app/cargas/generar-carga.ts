@@ -107,6 +107,17 @@ import { ResultadoCarga, ResultadoMostrado } from './resultado-carga';
       height: 56px;
     }
 
+    /* Con un zoom del 200 % (1280 px se ven como 640) */
+    @media (max-width: 60rem) {
+      form {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .docente {
+        grid-column: 1 / -1;
+      }
+    }
+
     .faltan {
       display: grid;
       gap: 1rem;

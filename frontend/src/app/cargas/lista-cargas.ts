@@ -82,7 +82,7 @@ import { CargaHoraria, CargasApi, FiltrosCarga } from './cargas-api';
           </ng-container>
           <ng-container matColumnDef="total">
             <th mat-header-cell *matHeaderCellDef>Total</th>
-            <td mat-cell *matCellDef="let carga" class="horas">
+            <td mat-cell *matCellDef="let carga" class="horas sin-corte">
               {{ carga.total }} de {{ carga.umbrales.horasSemanales }} h
             </td>
           </ng-container>
@@ -144,8 +144,13 @@ import { CargaHoraria, CargasApi, FiltrosCarga } from './cargas-api';
       border: var(--borde);
     }
 
+    .sin-corte {
+      white-space: nowrap;
+    }
+
     .estado {
       display: inline-block;
+      white-space: nowrap;
       padding: 0 0.5rem;
       border: var(--linea);
       background: var(--no-valida);
