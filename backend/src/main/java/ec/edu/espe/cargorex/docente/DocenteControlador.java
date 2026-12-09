@@ -28,13 +28,13 @@ class DocenteControlador {
     }
 
     @GetMapping
-    @Operation(summary = "Lista los docentes por apellidos y nombres")
+    @Operation(operationId = "listarDocentes", summary = "Lista los docentes por apellidos y nombres")
     List<RespuestaDocente> listar() {
         return servicio.listar().stream().map(RespuestaDocente::de).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Consulta un docente")
+    @Operation(operationId = "obtenerDocente", summary = "Consulta un docente")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.NoEncontrado
@@ -43,7 +43,7 @@ class DocenteControlador {
     }
 
     @PostMapping
-    @Operation(summary = "Registra un docente")
+    @Operation(operationId = "registrarDocente", summary = "Registra un docente")
     @ApiResponse(responseCode = "201", description = "Registrado", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.Conflicto
@@ -54,7 +54,7 @@ class DocenteControlador {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Actualiza todos los datos de un docente")
+    @Operation(operationId = "actualizarDocente", summary = "Actualiza todos los datos de un docente")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.NoEncontrado

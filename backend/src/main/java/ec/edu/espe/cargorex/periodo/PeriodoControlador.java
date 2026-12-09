@@ -27,13 +27,13 @@ class PeriodoControlador {
     }
 
     @GetMapping
-    @Operation(summary = "Lista los periodos, del más reciente al más antiguo")
+    @Operation(operationId = "listarPeriodos", summary = "Lista los periodos, del más reciente al más antiguo")
     List<RespuestaPeriodo> listar() {
         return servicio.listar().stream().map(RespuestaPeriodo::de).toList();
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Consulta un periodo")
+    @Operation(operationId = "obtenerPeriodo", summary = "Consulta un periodo")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.NoEncontrado
@@ -42,7 +42,7 @@ class PeriodoControlador {
     }
 
     @PostMapping
-    @Operation(summary = "Registra un periodo")
+    @Operation(operationId = "registrarPeriodo", summary = "Registra un periodo")
     @ApiResponse(responseCode = "201", description = "Registrado", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.Conflicto

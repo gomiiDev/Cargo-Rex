@@ -1,0 +1,1244 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Cargo-Rex",
+    "description": "Carga horaria semanal de los docentes titulares a tiempo completo. Las reglas se citan con los identificadores de docs/reglas-negocio.md.",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Periodos académicos",
+      "description": "Periodos para los que se asigna la carga"
+    },
+    {
+      "name": "Umbrales",
+      "description": "Límites de la carga por régimen y vigencia (RN-08)"
+    },
+    {
+      "name": "Cargas horarias",
+      "description": "Carga semanal de un docente en un periodo"
+    },
+    {
+      "name": "Docentes",
+      "description": "Docentes y su régimen"
+    }
+  ],
+  "paths": {
+    "/api/docentes/{id}": {
+      "get": {
+        "tags": [
+          "Docentes"
+        ],
+        "summary": "Consulta un docente",
+        "operationId": "obtenerDocente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDocente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Docentes"
+        ],
+        "summary": "Actualiza todos los datos de un docente",
+        "operationId": "actualizarDocente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatosDocente"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDocente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Contradice datos ya guardados",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Conflicto",
+                  "status": 409,
+                  "detail": "Ya existe un docente con la identificación 1700000001"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/periodos": {
+      "get": {
+        "tags": [
+          "Periodos académicos"
+        ],
+        "summary": "Lista los periodos, del más reciente al más antiguo",
+        "operationId": "listarPeriodos",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RespuestaPeriodo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Periodos académicos"
+        ],
+        "summary": "Registra un periodo",
+        "operationId": "registrarPeriodo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatosPeriodo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Registrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaPeriodo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Contradice datos ya guardados",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Conflicto",
+                  "status": 409,
+                  "detail": "Ya existe un docente con la identificación 1700000001"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/docentes": {
+      "get": {
+        "tags": [
+          "Docentes"
+        ],
+        "summary": "Lista los docentes por apellidos y nombres",
+        "operationId": "listarDocentes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RespuestaDocente"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Docentes"
+        ],
+        "summary": "Registra un docente",
+        "operationId": "registrarDocente",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatosDocente"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Registrado",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaDocente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Contradice datos ya guardados",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Conflicto",
+                  "status": 409,
+                  "detail": "Ya existe un docente con la identificación 1700000001"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cargas-horarias": {
+      "get": {
+        "tags": [
+          "Cargas horarias"
+        ],
+        "summary": "Busca cargas por docente y por periodo. Los filtros son opcionales",
+        "operationId": "buscarCargasHorarias",
+        "parameters": [
+          {
+            "name": "docenteId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "periodoId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RespuestaCargaHoraria"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Cargas horarias"
+        ],
+        "summary": "Genera la carga de un docente en un periodo, o sustituye la que ya existe",
+        "operationId": "generarCargaHoraria",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeticionCargaHoraria"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Carga nueva. Puede no ser válida: vea `valida` e `incumplimientos`",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaCargaHoraria"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Sustituye a la carga anterior",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaCargaHoraria"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "No se puede completar con los datos actuales",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No se puede completar",
+                  "status": 422,
+                  "detail": "Solo se admiten docentes titulares a tiempo completo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/umbrales": {
+      "get": {
+        "tags": [
+          "Umbrales"
+        ],
+        "summary": "Lista todos los umbrales",
+        "operationId": "listarUmbrales",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RespuestaUmbral"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/umbrales/vigentes": {
+      "get": {
+        "tags": [
+          "Umbrales"
+        ],
+        "summary": "Consulta los umbrales vigentes de un régimen en una fecha",
+        "operationId": "obtenerUmbralesVigentes",
+        "parameters": [
+          {
+            "name": "relacionLaboral",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TITULAR",
+                "NO_TITULAR"
+              ]
+            }
+          },
+          {
+            "name": "dedicacion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "TIEMPO_COMPLETO",
+                "MEDIO_TIEMPO",
+                "POR_HORAS"
+              ]
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaUmbral"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/periodos/{id}": {
+      "get": {
+        "tags": [
+          "Periodos académicos"
+        ],
+        "summary": "Consulta un periodo",
+        "operationId": "obtenerPeriodo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaPeriodo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cargas-horarias/{id}": {
+      "get": {
+        "tags": [
+          "Cargas horarias"
+        ],
+        "summary": "Consulta una carga",
+        "operationId": "obtenerCargaHoraria",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Correcto",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaCargaHoraria"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Faltan datos o no son válidos",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "Datos no válidos",
+                  "status": 400,
+                  "detail": "Revise los campos indicados",
+                  "errores": [
+                    {
+                      "campo": "nombres",
+                      "mensaje": "es obligatorio"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problema"
+                },
+                "example": {
+                  "title": "No encontrado",
+                  "status": 404,
+                  "detail": "No existe el docente 99"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DatosDocente": {
+        "type": "object",
+        "example": {
+          "identificacion": "1700000009",
+          "nombres": "Ana",
+          "apellidos": "Pérez",
+          "relacionLaboral": "TITULAR",
+          "dedicacion": "TIEMPO_COMPLETO"
+        },
+        "properties": {
+          "identificacion": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "nombres": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "apellidos": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "relacionLaboral": {
+            "type": "string",
+            "enum": [
+              "TITULAR",
+              "NO_TITULAR"
+            ]
+          },
+          "dedicacion": {
+            "type": "string",
+            "enum": [
+              "TIEMPO_COMPLETO",
+              "MEDIO_TIEMPO",
+              "POR_HORAS"
+            ]
+          }
+        },
+        "required": [
+          "apellidos",
+          "dedicacion",
+          "identificacion",
+          "nombres",
+          "relacionLaboral"
+        ]
+      },
+      "ErrorDeCampo": {
+        "type": "object",
+        "properties": {
+          "campo": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "campo",
+          "mensaje"
+        ]
+      },
+      "Problema": {
+        "type": "object",
+        "description": "Error de la API. Los mensajes están en español y listos para mostrar",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Datos no válidos"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Estado HTTP",
+            "example": 400
+          },
+          "detail": {
+            "type": "string",
+            "example": "Revise los campos indicados"
+          },
+          "errores": {
+            "type": "array",
+            "description": "Solo en los errores 400 de campos: un mensaje por campo no válido",
+            "items": {
+              "$ref": "#/components/schemas/ErrorDeCampo"
+            }
+          }
+        },
+        "required": [
+          "detail",
+          "status",
+          "title"
+        ]
+      },
+      "RespuestaDocente": {
+        "type": "object",
+        "example": {
+          "id": 1,
+          "identificacion": "1700000009",
+          "nombres": "Ana",
+          "apellidos": "Pérez",
+          "relacionLaboral": "TITULAR",
+          "dedicacion": "TIEMPO_COMPLETO"
+        },
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombres": {
+            "type": "string"
+          },
+          "apellidos": {
+            "type": "string"
+          },
+          "relacionLaboral": {
+            "type": "string",
+            "enum": [
+              "TITULAR",
+              "NO_TITULAR"
+            ]
+          },
+          "dedicacion": {
+            "type": "string",
+            "enum": [
+              "TIEMPO_COMPLETO",
+              "MEDIO_TIEMPO",
+              "POR_HORAS"
+            ]
+          }
+        },
+        "required": [
+          "apellidos",
+          "dedicacion",
+          "id",
+          "identificacion",
+          "nombres",
+          "relacionLaboral"
+        ]
+      },
+      "DatosPeriodo": {
+        "type": "object",
+        "example": {
+          "codigo": "2026-2",
+          "nombre": "Octubre 2026 - Febrero 2027",
+          "fechaInicio": "2026-10-01",
+          "fechaFin": "2027-02-28"
+        },
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "fechaInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "fechaFin": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "codigo",
+          "fechaFin",
+          "fechaInicio",
+          "nombre"
+        ]
+      },
+      "RespuestaPeriodo": {
+        "type": "object",
+        "example": {
+          "id": 1,
+          "codigo": "2026-2",
+          "nombre": "Octubre 2026 - Febrero 2027",
+          "fechaInicio": "2026-10-01",
+          "fechaFin": "2027-02-28"
+        },
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "fechaInicio": {
+            "type": "string",
+            "format": "date"
+          },
+          "fechaFin": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "codigo",
+          "fechaFin",
+          "fechaInicio",
+          "id",
+          "nombre"
+        ]
+      },
+      "PeticionCargaHoraria": {
+        "type": "object",
+        "example": {
+          "docenteId": 1,
+          "periodoId": 1
+        },
+        "properties": {
+          "docenteId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "periodoId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "docenteId",
+          "periodoId"
+        ]
+      },
+      "HorasPorActividad": {
+        "type": "object",
+        "properties": {
+          "clase": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "otrasDocencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "investigacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vinculacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "gestion": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "clase",
+          "gestion",
+          "investigacion",
+          "otrasDocencia",
+          "vinculacion"
+        ]
+      },
+      "ReglaIncumplida": {
+        "type": "object",
+        "properties": {
+          "regla": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mensaje",
+          "regla"
+        ]
+      },
+      "RespuestaCargaHoraria": {
+        "type": "object",
+        "example": {
+          "id": 1,
+          "docente": {
+            "id": 1,
+            "identificacion": "1700000009",
+            "nombres": "Ana",
+            "apellidos": "Pérez",
+            "relacionLaboral": "TITULAR",
+            "dedicacion": "TIEMPO_COMPLETO"
+          },
+          "periodo": {
+            "id": 1,
+            "codigo": "2026-2",
+            "nombre": "Octubre 2026 - Febrero 2027",
+            "fechaInicio": "2026-10-01",
+            "fechaFin": "2027-02-28"
+          },
+          "horas": {
+            "clase": 10,
+            "otrasDocencia": 10,
+            "investigacion": 19,
+            "vinculacion": 0,
+            "gestion": 0
+          },
+          "total": 39,
+          "valida": false,
+          "incumplimientos": [
+            {
+              "regla": "RN-03",
+              "mensaje": "Falta 1 hora para llegar a 40"
+            }
+          ],
+          "norma": "ESPE-CA-RES-2026-017",
+          "umbrales": {
+            "horasSemanales": 40,
+            "claseMinimo": 8,
+            "claseMinimoReducido": 3,
+            "claseMaximo": 20
+          },
+          "generadaEn": "2026-12-09T15:04:05Z"
+        },
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "docente": {
+            "$ref": "#/components/schemas/RespuestaDocente"
+          },
+          "periodo": {
+            "$ref": "#/components/schemas/RespuestaPeriodo"
+          },
+          "horas": {
+            "$ref": "#/components/schemas/HorasPorActividad"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "valida": {
+            "type": "boolean"
+          },
+          "incumplimientos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReglaIncumplida"
+            }
+          },
+          "norma": {
+            "type": "string"
+          },
+          "umbrales": {
+            "$ref": "#/components/schemas/Umbrales"
+          },
+          "generadaEn": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "docente",
+          "generadaEn",
+          "horas",
+          "id",
+          "incumplimientos",
+          "norma",
+          "periodo",
+          "total",
+          "umbrales",
+          "valida"
+        ]
+      },
+      "Umbrales": {
+        "type": "object",
+        "properties": {
+          "horasSemanales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "claseMinimo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "claseMinimoReducido": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "claseMaximo": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "claseMaximo",
+          "claseMinimo",
+          "claseMinimoReducido",
+          "horasSemanales"
+        ]
+      },
+      "RespuestaUmbral": {
+        "type": "object",
+        "example": {
+          "relacionLaboral": "TITULAR",
+          "dedicacion": "TIEMPO_COMPLETO",
+          "vigenteDesde": "2026-01-01",
+          "vigenteHasta": "2026-12-31",
+          "norma": "ESPE-CA-RES-2026-017",
+          "umbrales": {
+            "horasSemanales": 40,
+            "claseMinimo": 8,
+            "claseMinimoReducido": 3,
+            "claseMaximo": 20
+          }
+        },
+        "properties": {
+          "relacionLaboral": {
+            "type": "string",
+            "enum": [
+              "TITULAR",
+              "NO_TITULAR"
+            ]
+          },
+          "dedicacion": {
+            "type": "string",
+            "enum": [
+              "TIEMPO_COMPLETO",
+              "MEDIO_TIEMPO",
+              "POR_HORAS"
+            ]
+          },
+          "vigenteDesde": {
+            "type": "string",
+            "format": "date"
+          },
+          "vigenteHasta": {
+            "type": "string",
+            "format": "date"
+          },
+          "norma": {
+            "type": "string"
+          },
+          "umbrales": {
+            "$ref": "#/components/schemas/Umbrales"
+          }
+        },
+        "required": [
+          "dedicacion",
+          "norma",
+          "relacionLaboral",
+          "umbrales",
+          "vigenteDesde",
+          "vigenteHasta"
+        ]
+      }
+    }
+  }
+}

@@ -28,7 +28,8 @@ class CargaHorariaControlador {
     }
 
     @PostMapping
-    @Operation(summary = "Genera la carga de un docente en un periodo, o sustituye la que ya existe")
+    @Operation(operationId = "generarCargaHoraria",
+            summary = "Genera la carga de un docente en un periodo, o sustituye la que ya existe")
     @ApiResponse(responseCode = "201", useReturnTypeSchema = true,
             description = "Carga nueva. Puede no ser válida: vea `valida` e `incumplimientos`")
     @ApiResponse(responseCode = "200", description = "Sustituye a la carga anterior", useReturnTypeSchema = true)
@@ -45,7 +46,8 @@ class CargaHorariaControlador {
     }
 
     @GetMapping
-    @Operation(summary = "Busca cargas por docente y por periodo. Los filtros son opcionales")
+    @Operation(operationId = "buscarCargasHorarias",
+            summary = "Busca cargas por docente y por periodo. Los filtros son opcionales")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     List<RespuestaCargaHoraria> buscar(@RequestParam(required = false) Long docenteId,
@@ -54,7 +56,7 @@ class CargaHorariaControlador {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Consulta una carga")
+    @Operation(operationId = "obtenerCargaHoraria", summary = "Consulta una carga")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.NoEncontrado

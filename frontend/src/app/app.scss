@@ -1,0 +1,83 @@
+:host {
+  display: block;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--papel);
+  border: var(--borde);
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.cabecera {
+  border-bottom: var(--borde);
+  background: var(--fondo);
+}
+
+.cabecera__fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  min-height: 4.5rem;
+  padding-block: 0.5rem;
+}
+
+.marca {
+  white-space: nowrap;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: block;
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--fondo);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--tinta);
+    }
+  }
+
+  // La sección activa no se distingue solo por el color: también va subrayada y en negrita.
+  .activa {
+    background: var(--acento);
+    border-color: var(--tinta);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.contenido {
+  padding-block: 3rem 4rem;
+
+  &:focus {
+    outline: none;
+  }
+}

@@ -28,13 +28,14 @@ class UmbralControlador {
     }
 
     @GetMapping
-    @Operation(summary = "Lista todos los umbrales")
+    @Operation(operationId = "listarUmbrales", summary = "Lista todos los umbrales")
     List<RespuestaUmbral> listar() {
         return servicio.listar().stream().map(RespuestaUmbral::de).toList();
     }
 
     @GetMapping("/vigentes")
-    @Operation(summary = "Consulta los umbrales vigentes de un régimen en una fecha")
+    @Operation(operationId = "obtenerUmbralesVigentes",
+            summary = "Consulta los umbrales vigentes de un régimen en una fecha")
     @ApiResponse(responseCode = "200", description = "Correcto", useReturnTypeSchema = true)
     @RespuestasDeError.DatosNoValidos
     @RespuestasDeError.NoEncontrado

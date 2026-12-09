@@ -1,0 +1,11 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,si,no,,Phase 1: Foundational,Probar las etiquetas y la asignación de errores de campo en compartido/etiquetas.spec.ts y compartido/errores/errores-de-campo.spec.ts,prueba,baja,1,agente,plan,no
+T002,si,no,,Phase 1: Foundational,Crear las etiquetas según data-model.md en compartido/etiquetas.ts y `asignarErroresDeCampo` en compartido/errores/errores-de-campo.ts,logica,media,5,agente,plan,no
+T003,si,no,,Phase 1: Foundational,Crear el servicio de la API en docentes/docentes-api.ts con los tipos `RespuestaDocente` y `DatosDocente`,integracion,baja,4,agente,plan,no
+T004,si,no,US1,Phase 2: User Story 1 - Ver los docentes registrados (P1) 🎯 MVP,"Probar la lista, el estado vacío y el error sin conexión en docentes/lista-docentes.spec.ts",prueba,media,2,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Ver los docentes registrados (P1) 🎯 MVP,Crear la lista en docentes/lista-docentes.ts y su ruta en docentes/docentes.routes.ts,interfaz,media,5,agente,plan,no
+T006,si,no,US2,Phase 3: User Story 2 - Registrar un docente (P1),"Probar el registro, la validación en el cliente, los errores de campo y el 409 en docentes/formulario-docente.spec.ts",prueba,media,2,agente,plan,no
+T007,si,no,US2,Phase 3: User Story 2 - Registrar un docente (P1),"Crear el formulario según data-model.md (`identificacion`, `nombres`, `apellidos`, `relacionLaboral`, `dedicacion`) en docentes/formulario-docente.ts y su ruta `nuevo`",interfaz,media,5,agente,plan,no
+T008,si,no,US3,Phase 4: User Story 3 - Corregir los datos de un docente (P2),"Probar la carga del docente, la actualización y el 404 en docentes/formulario-docente.spec.ts",prueba,baja,1,agente,plan,no
+T009,si,no,US3,Phase 4: User Story 3 - Corregir los datos de un docente (P2),Cargar y actualizar el docente en docentes/formulario-docente.ts y añadir la ruta `:id`,interfaz,baja,3,agente,plan,no
+T010,si,no,,Phase 5: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/008-pantalla-docentes/quickstart.md",prueba,baja,1,agente,plan,no

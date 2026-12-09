@@ -1,0 +1,16 @@
+tarea,completada,paralela,historia,seccion,descripcion,tipo,complejidad,puntos,clasificado_por,origen,eliminada
+T001,si,no,,Phase 1: Foundational,Añadir `ACTIVIDADES` en compartido/etiquetas.ts y los colores de las actividades en estilos/_variables.scss,configuracion,baja,1,agente,plan,no
+T002,si,no,,Phase 1: Foundational,Crear el servicio en cargas/cargas-api.ts con `generar()` que devuelve la carga y si sustituyó a otra,integracion,media,6,agente,plan,no
+T003,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,"Probar las casillas, las letras, las vacías, el exceso tras el límite y la alternativa de texto en cargas/barra-horas.spec.ts",prueba,media,2,agente,plan,no
+T004,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,Crear la barra en cargas/barra-horas.ts,interfaz,alta,8,agente,plan,no
+T005,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,"Probar el estado, el total, los incumplimientos y la norma en cargas/resultado-carga.spec.ts",prueba,media,2,agente,plan,no
+T006,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,Crear el resultado en cargas/resultado-carga.ts,interfaz,media,5,agente,plan,no
+T007,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,"Probar la selección, la petición única, el resultado anunciado y la sombra en cargas/generar-carga.spec.ts",prueba,alta,4,agente,plan,no
+T008,si,no,US1,Phase 2: User Story 1 - Generar la carga y ver si es válida (P1) 🎯 MVP,Crear la pantalla en cargas/generar-carga.ts y su ruta `/` en app.routes.ts,interfaz,alta,8,agente,plan,no
+T009,si,no,US2,Phase 3: User Story 2 - Distinguir una carga que no se pudo generar (P1),Probar el 422 y el aviso común en cargas/generar-carga.spec.ts,prueba,baja,1,agente,plan,no
+T010,si,no,US2,Phase 3: User Story 2 - Distinguir una carga que no se pudo generar (P1),Mostrar el 422 como «No se pudo generar» en cargas/generar-carga.ts,interfaz,media,5,agente,plan,no
+T011,si,no,US3,Phase 4: User Story 3 - Saber que se sustituyó una carga anterior (P2),Probar 201 sin aviso y 200 con aviso en cargas/generar-carga.spec.ts,prueba,baja,1,agente,plan,no
+T012,si,no,US3,Phase 4: User Story 3 - Saber que se sustituyó una carga anterior (P2),Avisar de la sustitución en cargas/resultado-carga.ts,interfaz,baja,3,agente,plan,no
+T013,si,no,US4,Phase 5: User Story 4 - Empezar sin docentes o sin periodos (P2),Probar los enlaces de registro sin docentes y sin periodos en cargas/generar-carga.spec.ts,prueba,baja,1,agente,plan,no
+T014,si,no,US4,Phase 5: User Story 4 - Empezar sin docentes o sin periodos (P2),Mostrar los enlaces de registro en cargas/generar-carga.ts,interfaz,baja,3,agente,plan,no
+T015,si,no,,Phase 6: Polish,"Ejecutar `npm test`, `npm run build` y los pasos de specs/011-generar-carga/quickstart.md",prueba,baja,1,agente,plan,no

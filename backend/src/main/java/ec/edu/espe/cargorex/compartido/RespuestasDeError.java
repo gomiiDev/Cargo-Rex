@@ -8,7 +8,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import org.springframework.http.ProblemDetail;
 
 /** Anotaciones que documentan en OpenAPI los errores de {@link ManejadorErrores}. */
 public final class RespuestasDeError {
@@ -21,7 +20,7 @@ public final class RespuestasDeError {
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     @ApiResponse(responseCode = "400", description = "Faltan datos o no son válidos",
-            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = ProblemDetail.class),
+            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = Problema.class),
                     examples = @ExampleObject("""
                             {"title": "Datos no válidos", "status": 400, "detail": "Revise los campos indicados",
                              "errores": [{"campo": "nombres", "mensaje": "es obligatorio"}]}""")))
@@ -31,7 +30,7 @@ public final class RespuestasDeError {
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     @ApiResponse(responseCode = "404", description = "No existe",
-            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = ProblemDetail.class),
+            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = Problema.class),
                     examples = @ExampleObject("""
                             {"title": "No encontrado", "status": 404, "detail": "No existe el docente 99"}""")))
     public @interface NoEncontrado {
@@ -40,7 +39,7 @@ public final class RespuestasDeError {
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     @ApiResponse(responseCode = "409", description = "Contradice datos ya guardados",
-            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = ProblemDetail.class),
+            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = Problema.class),
                     examples = @ExampleObject("""
                             {"title": "Conflicto", "status": 409,
                              "detail": "Ya existe un docente con la identificación 1700000001"}""")))
@@ -50,7 +49,7 @@ public final class RespuestasDeError {
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     @ApiResponse(responseCode = "422", description = "No se puede completar con los datos actuales",
-            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = ProblemDetail.class),
+            content = @Content(mediaType = PROBLEMA, schema = @Schema(implementation = Problema.class),
                     examples = @ExampleObject("""
                             {"title": "No se puede completar", "status": 422,
                              "detail": "Solo se admiten docentes titulares a tiempo completo"}""")))
